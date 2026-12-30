@@ -1,0 +1,34 @@
+{
+  "title": "The domain-size cutoff for symmetric operations in finite clones",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-30",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "Let D be a finite set of size d ≥ 1. We prove the conjecture of Brady and Mui that a clone on D with a totally symmetric operation of each arity from 1 to d has one of every positive arity. We reduce to an idempotent algebra A and show that every finite group acting by automorphisms on a homomorphic image of a subalgebra of a finite power of A has a common fixed point. In a minimal counterexample the quotient map would factor through a single coordinate, bounding the size of the image by d. Applying the fixed-point theorem to the algebra of term tables gives a single symmetric term for each arity. Affine clones show that the bound is sharp for every prime d.",
+  "keywords": [
+    "finite clones",
+    "symmetric operations",
+    "fixed points",
+    "tolerances"
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/brady-mui-finite-clone-symmetric-operations-cutoff",
+      "scheme": "url",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}

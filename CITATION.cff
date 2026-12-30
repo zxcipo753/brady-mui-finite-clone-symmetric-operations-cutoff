@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "Please cite the preprint by Qian Peng and Peiwei Wu using the preferred citation below."
+type: software
+title: "The domain-size cutoff for symmetric operations in finite clones"
+authors:
+  - given-names: Qian
+    family-names: Peng
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - given-names: Peiwei
+    family-names: Wu
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+version: "1.0.0"
+date-released: "2026-12-30"
+repository-code: "https://github.com/zxcipo753/brady-mui-finite-clone-symmetric-operations-cutoff"
+license: CC-BY-4.0
+preferred-citation:
+  type: article
+  title: "The domain-size cutoff for symmetric operations in finite clones"
+  authors:
+    - given-names: Qian
+      family-names: Peng
+      email: qianpeng@student.unimelb.edu.au
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+    - given-names: Peiwei
+      family-names: Wu
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+  status: preprint
+  year: 2026
+  date-published: "2026-12-30"
+  version: "1.0.0"
+  url: "https://github.com/zxcipo753/brady-mui-finite-clone-symmetric-operations-cutoff"

@@ -1,0 +1,772 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hmargin=1.35in,vmargin=1.2in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black, hypertexnames=false]{hyperref}
+\hypersetup{
+  pdftitle={The domain-size cutoff for symmetric operations in finite clones},
+  pdfauthor={Qian Peng and Peiwei Wu},
+  pdfsubject={Preprint v1.0.0, December 30, 2026},
+  pdfkeywords={finite clones, symmetric operations, fixed points, tolerances}
+}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+
+\title{The domain-size cutoff for\\
+  symmetric operations in finite clones}
+\author{Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}.}
+  \and Peiwei Wu}
+\date{December 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(D\) be a finite set of size \(d\geq 1\). We prove the conjecture
+of Brady and Mui that a clone on \(D\) with a totally symmetric operation
+of each arity from \(1\) to \(d\) has one of every positive arity.
+We reduce to an idempotent algebra \(A\) and show that every finite group
+acting by automorphisms on a homomorphic image of a subalgebra of a finite
+power of \(A\) has a common fixed point. In a minimal counterexample the
+quotient map would factor through a single coordinate, bounding the size
+of the image by \(d\). Applying the fixed-point theorem to the algebra
+of term tables gives a single symmetric term for each arity.
+Affine clones show that the bound is sharp for every prime \(d\).
+\end{abstract}
+
+\section{Introduction}
+
+A \emph{clone} on a set \(D\) is a family of operations \(D^m\to D\),
+\(m\geq 1\), containing all projections and closed under substitution.
+An operation \(s\) of arity \(m\) is \emph{totally symmetric}, or simply
+\emph{symmetric}, if
+\[
+  s(x_{\pi(1)},\ldots,x_{\pi(m)})=s(x_1,\ldots,x_m)
+  \qquad (\pi\in\mathfrak S_m,\ x\in D^m).
+\]
+Thus the value depends only on the multiset of entries. Repetitions
+are allowed and their multiplicities may affect the value.
+
+In 2021 Brady and Mui conjectured that symmetry in the first \(|D|\)
+arities suffices for symmetry in all arities
+\cite[Conjecture~1]{BM}. They proved this for \(|D|\leq 4\)
+\cite[Theorem~2]{BM}. We give an affirmative answer for every finite
+nonempty \(D\).
+
+\begin{theorem}[Brady--Mui conjecture]\label{thm:cutoff}
+Let \(K\) be a clone on a finite set \(D\) of size \(d\geq 1\).
+If \(K\) contains a totally symmetric operation of arity \(j\) for
+each \(1\leq j\leq d\), then \(K\) contains a totally symmetric
+operation of arity \(m\) for every \(m\geq 1\).
+\end{theorem}
+
+In the terminology of Brady and Mui, every semi-round clone on a
+nonempty finite set is round. We assume neither idempotence nor
+conservativity of the witnesses. An operation is conservative if its
+value is always one of its inputs.
+
+Theorem~\ref{thm:cutoff} ranges over all clones, with no restriction to
+polymorphisms of a prescribed class of relational templates. There is
+also a distinction in terminology. In their work on directed trees,
+Bodirsky, Bul\'{\i}n, Starke and Wernthaler \cite[Definition~17]{BBSW}
+use \emph{totally symmetric} for the stronger condition that only the
+\emph{set} of entries matters. The median on \(\{0,1\}\) is symmetric
+in our sense, yet takes different values on \((0,0,1)\) and \((0,1,1)\).
+
+Carvalho and Krokhin \cite{CK} related symmetric terms to common fixed
+points of automorphisms. The elementary observation behind our proof is
+that an orbit of size \(j\) yields a fixed point as soon as a symmetric
+\(j\)-ary term is available. The difficulty is that the algebra of
+\(m\)-ary term tables can be far larger than \(D\).
+
+After reducing to idempotent operations we pass to homomorphic images
+of subalgebras of finite powers. In this class we consider a smallest
+algebra admitting an action without a fixed point. We first exclude
+intermediate invariant tolerances (Section~\ref{sec:minimal}). A bound
+on the prime divisors of certain permutation orders then lets us
+separate minimal congruences and prove simplicity
+(Section~\ref{sec:simplicity}). We remove the invariance condition on
+tolerances (Section~\ref{sec:tolerances}) and show that in a minimal
+representation one coordinate already determines the image
+(Section~\ref{sec:lifts}). This recovers the bound \(d\) needed for
+the orbit argument. Section~\ref{sec:sharp} gives the sharpness
+examples and a finite test. Section~\ref{sec:examples} illustrates
+why several weaker conditions in the proof would be insufficient.
+
+\section{Term tables and fixed points}\label{sec:tables}
+
+Let \(A\) be an algebra on a nonempty finite set \(D\) with basic
+operations of positive arity. A term is formed from variables by applying
+the basic operations. We allow unused variables. Operations in a power
+act coordinatewise. A subalgebra is a nonempty subset closed under the
+operations, and a homomorphism commutes with each operation.
+
+Let \(\mathcal C=\mathbf{HS}(A^{\mathrm{fin}})\) be the class of all
+algebras \(B\) for which there is a surjective homomorphism
+\[
+                  h\colon P\to B,\qquad P\leq A^I,\quad I\text{ finite}.
+\]
+Here \(P\leq A^I\) means that \(P\) is a subalgebra. The class
+\(\mathcal C\) is closed under subalgebras, by taking inverse images,
+and under homomorphic images, by composing surjections. Every identity
+of \(A\) holds throughout \(\mathcal C\), by coordinatewise evaluation,
+restriction and surjectivity.
+
+\begin{proposition}[Fixed-point criterion]\label{prop:criterion}
+The algebra \(A\) has symmetric term operations of every positive arity
+if and only if every finite group acting by automorphisms on any
+\(B\in\mathcal C\) has a common fixed point in \(B\). The action need
+not be faithful.
+\end{proposition}
+
+\begin{proof}
+Suppose first that the terms exist. List the distinct elements of any
+orbit as \(z_1,\ldots,z_j\). A symmetric \(j\)-ary term of \(A\) remains
+symmetric on \(B\). Its value on this list is fixed, since each group
+element commutes with the term and permutes the list.
+
+Conversely, fix \(m\geq 1\). In \(A^{D^m}\) take the subalgebra \(F_m\)
+generated by the columns \(\pi_i(x)=x_i\), \(1\leq i\leq m\). It consists
+exactly of the tables of \(m\)-ary terms. Indeed, every term table belongs
+to \(F_m\) by induction on the term, and the set of such tables contains
+the columns and is closed under the pointwise operations.
+
+For \(g\in\mathfrak S_m\), \(x\in D^m\) and a table \(t\), put
+\[
+    (gx)_i=x_{g^{-1}(i)},\qquad (gt)(x)=t(g^{-1}x).
+\]
+Reindexing the rows commutes with the pointwise operations and sends
+\(\pi_i\) to \(\pi_{g(i)}\). Hence this action restricts to an action
+by automorphisms on \(F_m\). Since \(F_m\in\mathcal C\), we obtain a
+fixed table \(t\). The equality \(t(gx)=t(x)\) holds for every \(g\)
+and every \(x\), so the same term works on all multisets. In particular,
+if each input position is used in turn as the first argument, the
+resulting vector is constant across all positions, even those carrying
+distinct values.
+\end{proof}
+
+An operation \(f\) is \emph{idempotent} if \(f(x,\ldots,x)=x\).
+The following is the main assertion of the proof.
+
+\begin{proposition}[Fixed points from bounded arities]
+\label{prop:fixed}
+Let \(d=|D|\geq 2\) and \(A=(D,f_1,\ldots,f_d)\), where each \(f_j\)
+is idempotent and symmetric of arity \(j\). For every
+\(B\in\mathbf{HS}(A^{\mathrm{fin}})\) and every finite group \(G\)
+acting on \(B\) by automorphisms, there is \(z\in B\) with \(gz=z\)
+for all \(g\in G\).
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cutoff} from Proposition~\ref{prop:fixed}]
+We argue by induction on \(d\). On a singleton every projection is
+symmetric. Let \(d\geq 2\) and choose symmetric \(s_j\in K\) of arity
+\(j\) for \(1\leq j\leq d\).
+
+Suppose \(K\) contains a noninjective unary operation \(u\). The iterate
+\(e=u^{d!}\) maps each point onto a cycle and fixes every cycle point,
+since each cycle length divides \(d!\) and every tail has length less
+than \(d\). Thus \(e\) retracts \(D\) onto a nonempty set
+\(E=e(D)\subseteq u(D)\subsetneq D\). The operations
+\[
+        (e\circ f)|_{E^n},\qquad f\in K\text{ of arity }n,\quad n\geq 1,
+\]
+form a clone on \(E\). They include the projections because \(e\) fixes
+\(E\). To compose them, substitute the lifts \(e\circ f_i\) of the
+inner operations into the outer \(f\) and postcompose with \(e\).
+The lifts take values in \(E\), so restriction gives the desired
+composition. The restrictions \((e\circ s_j)|_{E^j}\) supply symmetric
+witnesses for \(1\leq j\leq |E|\).
+By induction this clone has symmetric operations of every arity.
+If \((e\circ f)|_{E^m}\) is symmetric, so is the operation in \(K\)
+given by
+\[
+             (x_1,\ldots,x_m)\longmapsto
+             e\bigl(f(e(x_1),\ldots,e(x_m))\bigr).
+\]
+
+Otherwise all unary members of \(K\) are permutations. In particular
+\(\delta_j(x)=s_j(x,\ldots,x)\) is a permutation whose inverse belongs
+to \(K\), since \(\delta_j^{-1}=\delta_j^{d!-1}\). Hence
+\(f_j=\delta_j^{-1}\circ s_j\) is symmetric and idempotent. For the
+algebra \(A=(D,f_1,\ldots,f_d)\), Propositions~\ref{prop:criterion}
+and~\ref{prop:fixed} give symmetric term operations of every positive
+arity. All these operations belong to \(K\).
+\end{proof}
+
+\section{A minimal action and its invariant tolerances}\label{sec:minimal}
+
+Fix \(A\) as in Proposition~\ref{prop:fixed} and write \(b=f_2\).
+We use the same symbols on all members of \(\mathcal C\), where the
+operations are still idempotent and symmetric. Suppose the proposition
+fails. Choose a pair \((B,G)\) witnessing failure with \(|B|\) least.
+In particular \(|B|\geq 2\).
+
+A relation on \(B\) is \emph{compatible} if it is closed under the
+basic operations applied coordinatewise. A \emph{congruence} is a
+compatible equivalence relation. Write \(\Delta\) for equality and
+\(\nabla=B^2\). Invariance under \(G\) refers to the diagonal action
+on tuples. We shall use two consequences of minimality.
+\begin{enumerate}
+\item[(i)] \(B\) has no proper nonempty \(G\)-invariant subalgebra.
+Indeed, the restricted action would have a fixed point by minimality.
+\item[(ii)] The only \(G\)-invariant congruences of \(B\) are \(\Delta\)
+and \(\nabla\). For if \(\Delta\subsetneq\theta\subsetneq\nabla\)
+were invariant, the induced action on the smaller algebra \(B/\theta\)
+would have a fixed class. Each class is a subalgebra by idempotence,
+so this class would contradict (i).
+\end{enumerate}
+
+A \emph{tolerance} is a reflexive symmetric compatible binary relation.
+For a tolerance \(T\) and \(k\geq 1\), the pairs joined by a \(T\)-path
+of length at most \(k\) form a tolerance \(T^k\). Indeed, pad paths with
+loops to length \(k\) and apply a basic operation at each step.
+The same argument with an arbitrary common length shows that the
+transitive closure of \(T\) is a congruence.
+
+\begin{lemma}[Invariant tolerances]\label{lem:invariant}
+The only \(G\)-invariant tolerances on \(B\) are \(\Delta\) and
+\(\nabla\).
+\end{lemma}
+
+\begin{proof}
+Suppose \(\Delta\subsetneq T\subsetneq\nabla\) is an invariant
+tolerance. Its transitive closure is invariant, hence full by (ii).
+Choose the largest \(k\geq 1\) with \(T^k\ne\nabla\), which exists
+by finiteness. Every two points have a common \(T^k\)-neighbor, since
+\(T^{k+1}=\nabla\) and \(k+1\leq 2k\).
+
+\smallskip
+\noindent\emph{Increasing the arity.}
+Consider, for \(h\geq 2\), proper compatible \(G\)-invariant relations
+\(R\subsetneq B^h\) that are symmetric in their positions and contain
+every tuple with a repeated entry. The relation \(T^k\) is one such
+relation. For any such \(R\), the set
+\[
+  Z(R)=\{c\in B:(c,x_2,\ldots,x_h)\in R
+                     \text{ for all }x_2,\ldots,x_h\in B\}
+\]
+is empty. Indeed it is invariant and proper. To see closure, append
+the same arbitrary tail to several members and apply a basic operation.
+Idempotence preserves the tail. Thus a nonempty \(Z(R)\) would
+contradict (i).
+
+For \(n\geq h\) let \(S_n(R)\) consist of the lists
+\((x_1,\ldots,x_n)\) for which a \emph{single} \(y\in B\) satisfies
+\begin{equation}\label{eq:witness}
+  (x_{i_1},\ldots,x_{i_{h-1}},y)\in R
+       \qquad\text{whenever }1\leq i_1<\cdots<i_{h-1}\leq n.
+\end{equation}
+This relation is symmetric and invariant. It is compatible, since
+applying a basic operation to the witnesses gives a witness for the
+output. We have \(R\subseteq S_h(R)\) by taking \(y=x_1\).
+Indeed, a choice omitting the first position recovers the original
+tuple up to order, and any other choice repeats \(x_1\).
+Some \(S_n(R)\) is proper. A witness for a list containing \(h-1\)
+copies of every element would belong to \(Z(R)\).
+
+If \(S_h(R)=B^h\), take the least \(n>h\) with \(S_n(R)\) proper.
+Every list of length \(n\) having a repetition belongs to \(S_n(R)\).
+Delete one of two equal entries and use a witness for the shorter list.
+Any choice in \eqref{eq:witness} using both copies already contains a
+repetition. Every other choice can be made in the shorter list, up to
+order. Thus \(S_n(R)\) is a relation of the required kind at a larger
+arity.
+
+For \(R=T^k\) the common-neighbor property gives \(S_2(R)=B^2\).
+Consequently there is such a relation of arity at least three.
+Choose one of largest arity \(h\), then of largest cardinality at that
+arity. This is possible because \(h\leq |B|\) for any proper relation
+containing all repeated tuples. Now \(S_h(R)\) is proper by maximality
+of \(h\), and contains \(R\), so maximality of cardinality gives
+\begin{equation}\label{eq:maximal}
+                         S_h(R)=R.
+\end{equation}
+
+\smallskip
+\noindent\emph{Two replacements.}
+By symmetry, \eqref{eq:maximal} says that for each tuple outside \(R\)
+and each \(y\in B\), some replacement of a single entry by \(y\)
+leaves the tuple outside \(R\). Write an excluded tuple as
+\((a,c,e,\mathbf w)\), allowing the suffix \(\mathbf w\) to be empty.
+Set \(u=b(a,c)\). Replacing any entry beyond the first two by \(u\)
+gives a tuple in \(R\). Indeed, it is the coordinatewise \(b\) of the
+two tuples obtained by putting \(a\) and \(c\) in that position,
+respectively. Both have repetitions, and idempotence copies all other
+entries. On exchanging \(a,c\) if necessary, we therefore have
+\[
+                        (u,c,e,\mathbf w)\notin R.
+\]
+
+Now put \(v=b(c,e)\). Each of the first three replacements by \(v\)
+belongs to \(R\), as seen from the coordinatewise identities
+\[
+\begin{aligned}
+  (v,c,e,\mathbf w)&=b\bigl((c,c,e,\mathbf w),(e,c,e,\mathbf w)\bigr),\\
+  (u,v,e,\mathbf w)&=b\bigl((c,c,e,\mathbf w),(a,e,e,\mathbf w)\bigr),\\
+  (u,c,v,\mathbf w)&=b\bigl((c,c,e,\mathbf w),(a,c,c,\mathbf w)\bigr).
+\end{aligned}
+\]
+Every input tuple on the right has a repetition. For a replacement
+in the suffix, combine the two tuples with \(c\) and \(e\) in that
+position. These too have repetitions. Thus the same \(v\) works in
+every position, contrary to \eqref{eq:maximal}.
+\end{proof}
+
+\section{Term equalities and simplicity}\label{sec:simplicity}
+
+To pass from invariant congruences to arbitrary congruences we need a
+restriction on the propagation of equalities. For an algebra \(X\),
+consider the condition
+\begin{equation}\label{eq:term}
+   t(\mathbf p,\mathbf x)=t(\mathbf p,\mathbf y)
+       \quad\Longrightarrow\quad
+   t(\mathbf q,\mathbf x)=t(\mathbf q,\mathbf y).
+\end{equation}
+It is to hold for every term \(t\) in two lists of variables, all
+\(\mathbf p,\mathbf q\in X^r\) and all \(\mathbf x,\mathbf y\in X^s\),
+where \(r,s\geq 1\) are arbitrary. One may keep parameters fixed by
+using equal entries in the corresponding positions.
+
+\begin{lemma}[Term equalities]\label{lem:term}
+No \(X\in\mathcal C\) with \(|X|\geq 2\) satisfies \eqref{eq:term}.
+\end{lemma}
+
+\begin{proof}
+Suppose \(X\) does. For \(a\in X\) let \(L_a(z)=b(z,a)\).
+If \(b(x,a)=b(y,a)\), apply \eqref{eq:term} to the term
+\((s,z)\mapsto b(z,s)\), replacing \(a\) by \(x\) and also by \(y\).
+Idempotence and commutativity give
+\[
+                  x=b(x,x)=b(y,x)=b(x,y)=b(y,y)=y.
+\]
+Every \(L_a\) is therefore a permutation of \(X\). For fixed \(z\),
+the map \(a\mapsto L_a(z)=L_z(a)\) is injective, so distinct parameters
+give distinct permutations.
+
+Put \(N=|X|!\) and form the term
+\[
+                  W(a,c,z)=L_a L_c^{N-1}(z),
+\]
+where the rightmost map acts first. Since every cycle length of \(L_c\)
+divides \(N\), we have \(W(a,a,z)=z\). Fix distinct \(a,c\). Then
+\(w=W(a,c,\cdot)=L_aL_c^{-1}\) is a nonidentity permutation.
+
+We claim that the order \(r\) of \(w\) divides \(d!\), even when
+\(|X|>d\). Choose a surjective homomorphism \(h\colon P\to X\) with
+\(P\leq A^I\) and lift \(a,c\) to \(P\). The term \(W\) with these
+lifts as parameters induces a self-map of \(P\). At each coordinate
+it applies a unary map \(\ell\colon D\to D\) to that input coordinate.
+Every such map satisfies
+\[
+                       \ell^{d+d!}=\ell^d,
+\]
+since after \(d\) steps every trajectory lies on a cycle of length
+dividing \(d!\). Thus the lifted map \(\widetilde w\) satisfies the
+same identity on \(P\). Since \(h\widetilde w=wh\) and \(h\) is onto,
+we obtain \(w^{d+d!}=w^d\). Cancelling \(w^d\) gives \(w^{d!}=1\).
+
+For \(k\geq 1\) let \(W_k(s,t,z)\) denote the \(k\)-fold iterate
+in the last variable, keeping \(s,t\) fixed. Then \(W_k(a,c,z)=w^k(z)\)
+and \(W_k(a,a,z)=z\). We apply \eqref{eq:term} twice.
+
+First, if \(w^k(z)=z\) at any point, then
+\(W_k(a,c,z)=W_k(a,a,z)\). Taking \(z\) as the first list and comparing
+the second lists \((a,c)\) and \((a,a)\), we obtain the equality at
+every point. Hence \(w^k\) is the identity whenever it has a fixed point.
+
+Second, each \(w^k\) commutes with every \(f_j\). Given
+\(z_1,\ldots,z_j\in X\), put \(y=f_j(z_1,\ldots,z_j)\). In the term
+\[
+        f_j\bigl(W_k(s,t,z_1),\ldots,W_k(s,t,z_j)\bigr)
+\]
+compare the list \((z_1,\ldots,z_j)\) with \((y,\ldots,y)\).
+At \((s,t)=(a,a)\) both values are \(y\), by idempotence. By
+\eqref{eq:term} they agree at \((s,t)=(a,c)\), which gives
+\[
+             f_j(w^k z_1,\ldots,w^k z_j)=w^k y.
+\]
+
+Choose a prime \(p\) dividing \(r>1\). Since \(r\mid d!\), we have
+\(p\leq d\). The permutation \(\sigma=w^{r/p}\) has order \(p\) and
+therefore has no fixed point by the first application. Yet for any
+\(z\in X\) the element
+\[
+                    f_p(z,\sigma z,\ldots,\sigma^{p-1}z)
+\]
+is fixed by \(\sigma\), since commuting \(\sigma\) past \(f_p\)
+cyclically permutes the arguments. This is a contradiction.
+\end{proof}
+
+\begin{lemma}[Simplicity]\label{lem:simple}
+The algebra \(B\) is simple. Its only congruences are \(\Delta\)
+and \(\nabla\), even without the invariance assumption.
+\end{lemma}
+
+\begin{proof}
+Choose a minimal congruence strictly above \(\Delta\) and list its
+distinct \(G\)-translates as \(\alpha_1,\ldots,\alpha_s\). They are
+all minimal above \(\Delta\), so \(\alpha_i\cap\alpha_j=\Delta\)
+for \(i\ne j\). If \(s=1\), property (ii) forces
+\(\alpha_1=\nabla\), and minimality of \(\alpha_1\) gives simplicity.
+Assume \(s\geq 2\).
+
+\smallskip
+\noindent\emph{Separating the congruences.}
+For \(1\leq i\leq s\) put
+\[
+                       \beta_i=\bigvee_{j\ne i}\alpha_j.
+\]
+This join consists of pairs connected by a chain of steps in the
+\(\alpha_j\) with \(j\ne i\). Indeed, connectivity is an equivalence
+relation and is compatible by changing one argument of a basic
+operation at a time along such chains. Every congruence containing the
+indicated relations contains all these pairs.
+
+We claim \(\alpha_i\nsubseteq\beta_i\). Otherwise let \(X\) be a
+nonsingleton \(\alpha_i\)-class. It belongs to \(\mathcal C\), being
+a subalgebra of \(B\) by idempotence. To verify \eqref{eq:term} on
+\(X\), take any term and lists as in that condition and assume equality at
+\(\mathbf p\). Corresponding entries of \(\mathbf p,\mathbf q\) are
+\(\alpha_i\)-related, hence \(\beta_i\)-related. Move from \(\mathbf p\)
+to \(\mathbf q\) one entry at a time along chains as above. The
+intermediate lists may lie outside \(X\).
+
+At each list \(\mathbf u\), the two values \(t(\mathbf u,\mathbf x)\)
+and \(t(\mathbf u,\mathbf y)\) are \(\alpha_i\)-related because the
+second lists are coordinatewise \(\alpha_i\)-related. If the two
+values agree before an \(\alpha_j\)-step, the two new values are each
+\(\alpha_j\)-related to their common predecessor. Thus the new values
+agree, since \(\alpha_i\cap\alpha_j=\Delta\). Equality propagates to
+\(\mathbf q\), contradicting Lemma~\ref{lem:term}.
+
+\smallskip
+\noindent\emph{Filling the product.}
+Each \(\beta_i\) is now proper. Their intersection is proper and
+\(G\)-invariant, hence equals \(\Delta\) by (ii). Thus the homomorphism
+\[
+      \eta\colon B\longrightarrow\prod_{i=1}^s B/\beta_i,
+      \qquad x\longmapsto ([x]_{\beta_i})_{i=1}^s
+\]
+is injective. Each coordinate map is onto, so the image is a subdirect
+product. We show that it is the whole product.
+
+In \(B^2\) the subalgebra generated by \(\bigcup_i\alpha_i\) is a
+\(G\)-invariant tolerance. It contains the diagonal, and both coordinate
+interchange and the diagonal \(G\)-action preserve the generating set
+and commute with the operations. Since the tolerance contains a pair
+off the diagonal, it is all of \(B^2\) by Lemma~\ref{lem:invariant}.
+Consequently for any \(x,y\in B\) we may choose a single term \(t\) and
+pairs \((u_\ell,v_\ell)\in\alpha_{i_\ell}\), \(1\leq\ell\leq n\), with
+\[
+             x=t(u_1,\ldots,u_n),\qquad y=t(v_1,\ldots,v_n).
+\]
+For \(J\subseteq\{1,\ldots,s\}\), use \(u_\ell\) in place \(\ell\)
+if \(i_\ell\in J\), and \(v_\ell\) otherwise. Modulo \(\beta_i\)
+the two choices agree whenever \(i_\ell\ne i\). The resulting value
+therefore agrees with \(x\) modulo \(\beta_i\) for \(i\in J\) and
+with \(y\) modulo \(\beta_i\) for \(i\notin J\). We can thus combine
+two image tuples on any set of coordinates. Given a target tuple,
+choose for each \(i\) an image tuple with the desired \(i\)-th entry.
+Taking \(J=\{i\}\) successively inserts each such entry while preserving
+all the others. This proves surjectivity.
+
+\smallskip
+\noindent\emph{The action on the factors.}
+The group permutes the indices transitively by
+\(g\alpha_i=\alpha_{g(i)}\). Since \(g\beta_i=\beta_{g(i)}\), it carries
+the \(i\)-th factor to the \(g(i)\)-th by
+\[
+                   [x]_{\beta_i}\longmapsto[gx]_{\beta_{g(i)}}.
+\]
+These maps define a product action for which \(\eta\) is equivariant.
+Every factor is smaller than \(B\), since each \(\beta_i\) contains
+some \(\alpha_j\) strictly above \(\Delta\). By minimality of \(|B|\),
+the stabilizer \(G_1=\{g\in G:g(1)=1\}\) fixes a class \(c_1\in B/\beta_1\).
+For \(g(1)=i\), put \(c_i=gc_1\). If also \(g'(1)=i\), then
+\(g^{-1}g'\in G_1\), so this is well defined. For all \(h\in G\)
+we have \(hc_i=c_{h(i)}\). The tuple \((c_i)_i\) is therefore fixed,
+and its unique preimage under \(\eta\) is fixed in \(B\), a
+contradiction.
+\end{proof}
+
+\section{Arbitrary tolerances}\label{sec:tolerances}
+
+A \emph{unary polynomial} of \(B\) is a term in one variable with
+elements of \(B\) allowed as parameters. It preserves every tolerance,
+since a parameter can be paired with itself. These parameters are used
+only to study relations on \(B\). They introduce no constant operations
+into \(K\) or into the construction of \(F_m\).
+
+\begin{lemma}[All tolerances]\label{lem:all}
+The only tolerances on \(B\) are \(\Delta\) and \(\nabla\).
+\end{lemma}
+
+\begin{proof}
+Among nonconstant unary polynomials choose \(p\) with image \(U=p(B)\)
+of least size. The identity is a candidate, and \(|U|\geq 2\).
+We first construct a unary polynomial retraction onto \(U\). Put
+\[
+   x\equiv y\quad\Longleftrightarrow\quad
+   p(q(x))=p(q(y))\quad\text{for every unary polynomial }q.
+\]
+This equivalence is preserved by all unary polynomials, by composition.
+Hence it is a congruence, as we may change the arguments of a basic
+operation one at a time with the other arguments fixed as parameters.
+Taking \(q\) to be the identity shows it is proper. By
+Lemma~\ref{lem:simple} it is equality.
+
+Choose distinct \(a,a'\in U\). Some \(q\) gives
+\(p(q(a))\ne p(q(a'))\). Thus \(p\circ q\circ p\) is nonconstant
+with image contained in \(U\). By minimality its image is \(U\).
+It follows that \(p\circ q\) maps \(B\) into \(U\) and permutes
+\(U\). A positive power fixing \(U\) pointwise is the required
+retraction \(e\).
+
+On \(U\) define
+\[
+                        x\star y=e(b(x,y)).
+\]
+This operation is commutative and idempotent. For each \(c\in U\)
+the section \(\lambda_c(x)=x\star c\) is constant or a permutation
+of \(U\). Indeed, the map \(x\mapsto e(b(e(x),c))\) is a unary
+polynomial on \(B\) with image \(\lambda_c(U)\), so any nonconstant
+section is onto by minimality. A constant section has value \(c\)
+since \(c\star c=c\). There is at most one, since two such sections
+would give different values for the product of their indices.
+
+Let \(T\) be any tolerance strictly above \(\Delta\). Its transitive
+closure is full by Lemma~\ref{lem:simple}. Applying \(e\) to a path
+between two points of \(U\) gives a path inside \(U\) with the same
+endpoints. Hence \(T\) restricted to \(U\) is connected, and this
+restriction is preserved by \(\star\).
+
+Suppose first that all sections are permutations. If \(x\,T\,y\,T\,z\)
+in \(U\), then \(\lambda_y\) fixes \(y\) and maps its set of neighbors
+in \(U\) into itself. By finiteness it permutes that set. Take
+neighbors \(x',z'\) of \(y\) with \(\lambda_y(x')=x\) and
+\(\lambda_y(z')=z\). Combining \((x',y)\) and \((y,z')\) by \(\star\)
+gives \((x,z)\in T\). Thus the restriction is transitive, whence
+\(U^2\subseteq T\) by connectedness.
+
+If there is a constant section, say at \(c\), connectedness and
+\(|U|\geq 2\) give a neighbor \(a\ne c\) of \(c\) in \(U\).
+For every \(t\in U\) we have
+\[
+                         c=c\star t\mathrel{T}a\star t.
+\]
+As \(\lambda_a\) is a permutation, this gives \(\{c\}\times U\subseteq T\).
+
+The set \(U\), the operation \(\star\), and the possible index \(c\)
+were chosen independently of \(T\). Thus in either case all tolerances
+strictly above \(\Delta\) share an off-diagonal pair. Their intersection
+is a tolerance and is \(G\)-invariant, since \(G\) permutes this family.
+By Lemma~\ref{lem:invariant} the intersection is \(\nabla\).
+\end{proof}
+
+\section{Lifting along one coordinate}\label{sec:lifts}
+
+\begin{proof}[Proof of Proposition~\ref{prop:fixed}]
+Continue with the minimal pair \((B,G)\) of Section~\ref{sec:minimal}.
+Write \(h\colon P\to B\) for a surjective homomorphism with
+\(P\leq A^I\), \(I\) finite. By restriction, choose \(P\) minimal
+under inclusion among subalgebras still mapping onto \(B\).
+Since \(|B|\geq 2\), some coordinate \(i\in I\) is nonconstant on \(P\).
+
+For \(k\geq 2\) put \((x_1,\ldots,x_k)\in R_k\) if there are lifts
+\(p_1,\ldots,p_k\in P\) with
+\[
+        h(p_j)=x_j\quad(1\leq j\leq k),\qquad
+        p_1(i)=\cdots=p_k(i).
+\]
+The relations \(R_k\) are symmetric in the positions and compatible.
+Indeed, combine lists of lifts by a basic operation, position by
+position. At coordinate \(i\) the operation receives the same inputs
+in each position, and \(h\) sends the resulting list to the required
+output. In particular \(R_2\) is a tolerance, since we may repeat
+a lift.
+
+We claim \(R_2=\Delta\). Otherwise \(R_2=\nabla\) by
+Lemma~\ref{lem:all}. Suppose \(k\geq 3\) and \(R_{k-1}=B^{k-1}\).
+Then \(R_k\) contains every tuple with a repetition, by duplicating
+a lift. For fixed \(a_1,\ldots,a_{k-2}\in B\) consider
+\[
+       T=\{(x,y)\in B^2:(a_1,\ldots,a_{k-2},x,y)\in R_k\}.
+\]
+This relation is compatible by idempotence on the fixed positions.
+It is symmetric and reflexive, and contains \((a_1,y)\) for every
+\(y\in B\). In particular it contains an off-diagonal pair.
+Lemma~\ref{lem:all} gives \(T=\nabla\). Since the fixed list was
+arbitrary, \(R_k=B^k\).
+
+Thus \(R_{|B|}\) is full, including the case \(|B|=2\) already covered
+by the assumption on \(R_2\). Listing the elements of \(B\) once each
+gives \(c\in D\) such that the fiber
+\[
+                       \{p\in P:p(i)=c\}
+\]
+maps onto \(B\). This fiber is a subalgebra by idempotence and is
+proper because \(i\) is nonconstant. This contradicts the choice of
+\(P\) and proves the claim.
+
+It follows that \(p(i)=q(i)\) implies \(h(p)=h(q)\) for all \(p,q\in P\).
+Thus \(p(i)\mapsto h(p)\) is a well-defined surjection from a subset
+of \(D\) onto \(B\), and \(|B|\leq d\). List the distinct members
+of any \(G\)-orbit as \(z_1,\ldots,z_j\). Now \(1\leq j\leq d\), so
+\(f_j(z_1,\ldots,z_j)\) is defined. Each \(g\in G\) fixes this value,
+since it commutes with \(f_j\) and permutes the list. This contradicts
+the defining property of \((B,G)\), proving the proposition and hence
+Theorem~\ref{thm:cutoff}.
+\end{proof}
+
+\section{Sharpness and the finite test}\label{sec:sharp}
+
+\begin{proposition}[Prime domains]\label{prop:sharp}
+For every prime \(p\) there is an idempotent clone on \(p\) points
+having a symmetric operation of arity \(m\) exactly when \(p\nmid m\).
+In particular the cutoff \(d\) cannot be lowered to \(d-1\) for
+prime \(d\).
+\end{proposition}
+
+\begin{proof}
+On \(\mathbb F_p=\mathbb Z/p\mathbb Z\) take all operations
+\[
+                 \sum_{i=1}^m a_i x_i,\qquad
+                 \sum_{i=1}^m a_i=1,\qquad m\geq 1.
+\]
+The coefficient sum ensures idempotence, is preserved by substitution,
+and allows every projection. Evaluation on the unit vectors recovers
+the coefficients. Hence symmetry is equivalent to their all being
+equal, say to \(a\). The equation \(ma=1\) has a solution precisely
+when \(p\nmid m\).
+\end{proof}
+
+For \(p=3\) the single binary operation \(b(x,y)=-x-y\) already
+exhibits the obstruction. It is symmetric and idempotent, and its
+term clone lies in the clone of Proposition~\ref{prop:sharp}.
+Its ternary terms realize all nine coefficient vectors of sum \(1\).
+Up to permutation these are \((1,0,0)\), \((0,2,2)\) and \((2,1,1)\),
+realized by \(x\), \(b(y,z)\) and \(b(x,b(y,z))\), respectively.
+None is symmetric. Translation by \(1\) is an automorphism without a
+fixed point, since \(b(x+1,y+1)=b(x,y)+1\).
+
+\begin{corollary}[Finite test]\label{cor:test}
+For a clone on a nonempty finite set with decidable membership of
+operation tables, the existence of symmetric members in all positive
+arities is decidable.
+\end{corollary}
+
+\begin{proof}
+For each \(1\leq j\leq d\), enumerate the assignments of a value in
+\(D\) to each multiset of size \(j\) over \(D\). These are exactly
+the symmetric tables of arity \(j\). Test whether at least one table
+belongs to the clone for each \(j\). Theorem~\ref{thm:cutoff} proves
+sufficiency, and necessity is immediate.
+\end{proof}
+
+Corollary~\ref{cor:test} applies to the polymorphism clone of any
+template given by a finite list of relations on \(D\). This clone
+consists of all operations preserving those relations. Projections
+preserve each relation and preservation is closed under substitution.
+Membership of a \(j\)-ary table is checked by
+applying it coordinatewise to every list of \(j\) tuples in each
+relation and testing that the output belongs to that relation. For a
+directed tree the relation is its arc set. The same test works for
+an arbitrary finite digraph.
+
+\section{Examples illustrating the proof}\label{sec:examples}
+
+\paragraph{Local updates can stall.}
+On \(\{0,1,2\}\) take binary minimum and a symmetric ternary operation
+\(s\) returning the singly occurring value on inputs with exactly two
+distinct entries, and the minimum otherwise. For a four-tuple \(x\),
+replace each \(x_i\) simultaneously by \(s\) of the other three entries.
+A second update first replaces each of those three arguments \(x_j\)
+by \(\min(x_i,x_j)\). Both updates fix \((0,0,1,1)\). In the first,
+the omitted value is the minority among the remaining entries. In the
+second, a zero sees three zeros and a one sees \((0,0,1)\).
+Nevertheless \(\min(\min(x_1,x_2),\min(x_3,x_4))\) is symmetric.
+The full table algebra in Section~\ref{sec:tables} allows all terms.
+
+\paragraph{Pairwise intersections do not determine joins.}
+On \(\mathbb F_3^2\) use \(b(x,y)=-x-y\) coordinatewise. The kernels
+of the three linear forms \(x\), \(y\) and \(x-y\) are congruences,
+since the forms commute with \(b\). Each is minimal above equality.
+Indeed, identifying distinct points \(u,v\) on a line identifies
+\(b(u,u)=u\) with \(b(u,v)\), the third point of that line.
+The maps \(z\mapsto b(z,t)\) carry this line bijectively to every
+parallel line as \(t\) varies. Thus all classes of the kernel collapse.
+Two different kernels meet in equality, yet their join is full, since
+lines of different directions meet in exactly one point. Thus each
+kernel lies below the join of the other two. A symmetric ternary term
+would restrict to one on the line \(\mathbb F_3\times\{0\}\), which
+the preceding three-point example rules out.
+
+\paragraph{Simplicity alone allows a proper tolerance.}
+On \(0<1<2\) put \(b(x,x)=x\) and \(b(x,y)=1\) for \(x\ne y\).
+Take the ternary median, modified to return \(1\) whenever both \(0\)
+and \(2\) occur. A congruence identifying \(0\) with \(2\) also
+identifies \(0\) with \(1\) by \(b\). Identifying \(0\) with \(1\)
+forces \(1\) to be identified with \(2\), by fixing the last two
+ternary arguments at \(2\). Fixing them at \(0\) gives the converse.
+Thus the algebra is simple. Yet \(|x-y|\leq 1\) defines a proper
+tolerance above equality. For either operation an endpoint output
+requires a strict majority of that endpoint, so opposite endpoint
+outputs would require opposite endpoints in some input position.
+Every automorphism fixes \(1\), the common value of \(b\) on unequal
+inputs. Thus the path tolerance is invariant, a possibility already
+excluded for the minimal action by Lemma~\ref{lem:invariant}.
+
+\paragraph{Pairwise lifts need not share a fiber.}
+Take a meet on \(\{0,\ldots,6\}\) with bottom \(0\), three incomparable
+elements \(1,2,3\) above it, and a chain \(4<5<6\) above all three.
+The subset
+\[
+  P=\{(i,a):i\in\{4,5,6\},\ a\in\{0,1,2,3\},\ a\ne i-3\}
+\]
+of the square is closed under meet. Unequal second entries give \(0\),
+and equal second entries remain allowed at the smaller first entry.
+The second projection maps onto \(\{0,1,2,3\}\). Each fiber of the
+first projection omits one of \(1,2,3\), so every two outputs lift
+together but no fiber covers all four. Fixing the first output at
+\(1\) in the triple-lift relation leaves a binary tolerance missing
+exactly \((2,3)\) and \((3,2)\). It is precisely this possibility
+that Lemma~\ref{lem:all} excludes in Section~\ref{sec:lifts}.
+
+\section*{Declarations}
+
+\paragraph{Supplementary material.}
+The \href{https://github.com/zxcipo753/brady-mui-finite-clone-symmetric-operations-cutoff}{repository}
+for version~1.0.0 includes a script checking finite examples.
+The proof is independent of these computations.
+
+\paragraph{Author contributions and AI assistance.}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{BBSW}
+M.~Bodirsky, J.~Bul\'{\i}n, F.~Starke and M.~Wernthaler,
+\href{https://doi.org/10.1007/s10601-023-09341-8}{\emph{The smallest hard trees}},
+Constraints \textbf{28} (2023), no.~2, 105--137.
+
+\bibitem{BM}
+Z.~Brady and H.~Mui,
+\href{https://math.mit.edu/research/highschool/primes/materials/2020/Brady-Mui.pdf}{\emph{Symmetric operations on domains of size at most 4}},
+MIT PRIMES Research Papers, no.~260, January~15, 2021.
+
+\bibitem{CK}
+C.~Carvalho and A.~Krokhin,
+\href{https://doi.org/10.1142/S0218196716500429}{\emph{On algebras with many symmetric operations}},
+Internat. J. Algebra Comput. \textbf{26} (2016), no.~5, 1019--1031.
+
+\end{thebibliography}
+\end{document}

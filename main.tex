@@ -9,8 +9,8 @@
 \hypersetup{
   pdftitle={The domain-size cutoff for symmetric operations in finite clones},
   pdfauthor={Qian Peng and Peiwei Wu},
-  pdfsubject={Preprint v1.0.0, December 30, 2026},
-  pdfkeywords={finite clones, symmetric operations, fixed points, tolerances}
+  pdfsubject={Preprint, December 30, 2026},
+  pdfkeywords={finite clones, symmetric operations, finite simple groups, fixed points, tolerances}
 }
 \setlength{\emergencystretch}{2em}
 \raggedbottom
@@ -30,80 +30,174 @@
 \maketitle
 
 \begin{abstract}
-Let \(D\) be a finite set of size \(d\geq 1\). We prove the conjecture
-of Brady and Mui that a clone on \(D\) with a totally symmetric operation
-of each arity from \(1\) to \(d\) has one of every positive arity.
-We reduce to an idempotent algebra \(A\) and show that every finite group
-acting by automorphisms on a homomorphic image of a subalgebra of a finite
-power of \(A\) has a common fixed point. In a minimal counterexample the
-quotient map would factor through a single coordinate, bounding the size
-of the image by \(d\). Applying the fixed-point theorem to the algebra
-of term tables gives a single symmetric term for each arity.
-Affine clones show that the bound is sharp for every prime \(d\).
+For clones on \(d\geq2\) points, the least \(r\) for which symmetry
+in every arity from \(1\) to \(r\) forces symmetry in every positive
+arity is the largest prime at most \(d\). Symmetry here means invariance
+under input permutations, with multiplicities retained. We characterize
+all sets of arities that suffice, even when the desired conclusion is
+only a prescribed initial interval. The criterion is unchanged if
+each test permits a different operation for each input multiset.
+A single arity forces all positive
+arities exactly when it is divisible by every prime at most \(d\).
+The proof uses actions of finite simple groups without a common fixed
+point for which every proper subgroup fixes a point. The minimum
+and the sum of the maximal-subgroup indices, one per conjugacy class,
+control the target interval and the domain size, respectively.
+We also show that a finite algebra missing a symmetric term has a
+subquotient of its square with two automorphisms, one an involution,
+without a common fixed point. Two copies can be necessary. Without
+the order condition one copy suffices for idempotent algebras and
+for algebras with a commutative binary term. Recognizing symmetry
+in all arities from operation tables is coNP-complete even for one
+commutative idempotent binary operation.
 \end{abstract}
 
 \section{Introduction}
 
 A \emph{clone} on a set \(D\) is a family of operations \(D^m\to D\),
-\(m\geq 1\), containing all projections and closed under substitution.
-An operation \(s\) of arity \(m\) is \emph{totally symmetric}, or simply
-\emph{symmetric}, if
+\(m\geq1\), containing all projections and closed under substitution.
+An operation \(s\) of arity \(m\) is \emph{symmetric} if
 \[
   s(x_{\pi(1)},\ldots,x_{\pi(m)})=s(x_1,\ldots,x_m)
   \qquad (\pi\in\mathfrak S_m,\ x\in D^m).
 \]
-Thus the value depends only on the multiset of entries. Repetitions
-are allowed and their multiplicities may affect the value.
+Thus the value depends on a multiset. Dependence only on the underlying
+set, called \emph{total symmetry} in \cite[Definition~17]{BBSW}, is
+stronger. Boolean median distinguishes \((0,0,1)\) from \((0,1,1)\).
 
-In 2021 Brady and Mui conjectured that symmetry in the first \(|D|\)
-arities suffices for symmetry in all arities
-\cite[Conjecture~1]{BM}. They proved this for \(|D|\leq 4\)
-\cite[Theorem~2]{BM}. We give an affirmative answer for every finite
-nonempty \(D\).
-
-\begin{theorem}[Brady--Mui conjecture]\label{thm:cutoff}
-Let \(K\) be a clone on a finite set \(D\) of size \(d\geq 1\).
-If \(K\) contains a totally symmetric operation of arity \(j\) for
-each \(1\leq j\leq d\), then \(K\) contains a totally symmetric
-operation of arity \(m\) for every \(m\geq 1\).
+\begin{theorem}[Sharp cutoff]\label{thm:cutoff}
+Let \(d\geq2\) and let \(p_d\) be the largest prime at most \(d\).
+If a clone on \(d\) points contains a symmetric operation of each arity
+from \(1\) to \(p_d\), it contains one of every positive arity.
+For every \(d\geq2\) there is an idempotent clone on \(d\) points whose
+first missing symmetric arity is \(p_d\).
 \end{theorem}
 
-In the terminology of Brady and Mui, every semi-round clone on a
-nonempty finite set is round. We assume neither idempotence nor
-conservativity of the witnesses. An operation is conservative if its
-value is always one of its inputs.
+An operation is \emph{idempotent} if \(f(x,\ldots,x)=x\), and a clone
+is idempotent if all its members are. The implication requires no such
+assumption. On a singleton every projection is symmetric.
 
-Theorem~\ref{thm:cutoff} ranges over all clones, with no restriction to
-polymorphisms of a prescribed class of relational templates. There is
-also a distinction in terminology. In their work on directed trees,
-Bodirsky, Bul\'{\i}n, Starke and Wernthaler \cite[Definition~17]{BBSW}
-use \emph{totally symmetric} for the stronger condition that only the
-\emph{set} of entries matters. The median on \(\{0,1\}\) is symmetric
-in our sense, yet takes different values on \((0,0,1)\) and \((0,1,1)\).
+Brady and Mui \cite[Conjecture~1 and Theorem~2]{BM} asked whether
+arities through \(d\) suffice and proved this for \(d\leq4\).
+In their terminology every semi-round clone should be round.
+Brady's notes \cite[Theorem~3.19.5 and Corollary~3.19.6]{B} give the
+fixed-point criterion on simple subquotients for finite idempotent
+algebras and the cutoff \(d\). Their proof uses bounded width and
+consistency of constraint instances. The prime lower bound is already
+in \cite[Proposition~5]{BM}. We give a direct proof by tolerances and
+ask more generally which arities force a given initial interval.
 
-Carvalho and Krokhin \cite{CK} related symmetric terms to common fixed
-points of automorphisms. The elementary observation behind our proof is
-that an orbit of size \(j\) yields a fixed point as soon as a symmetric
-\(j\)-ary term is available. The difficulty is that the algebra of
-\(m\)-ary term tables can be far larger than \(D\).
+For a nontrivial finite simple group \(G\), choose one maximal subgroup
+\(M_i\) from each conjugacy class of maximal subgroups. Write
+\(a_i=[G:M_i]\) and put
+\[
+ \mu(G)=\min_i a_i,\qquad
+ w(G)=\sum_i a_i,\qquad
+ S(G)=\Big\{\sum_i c_i a_i:c_i\in\mathbb Z_{\geq0}\Big\}.
+\]
+Write \([r]=\{1,\ldots,r\}\) for a positive integer \(r\), and
+\([\infty]=\mathbb Z_{>0}\). A set \(J\) of positive integers
+\emph{forces} \([r]\) on \(d\) points if every clone on \(d\) points
+with a symmetric operation in each arity in \(J\) has one in each
+arity in \([r]\).
 
-After reducing to idempotent operations we pass to homomorphic images
-of subalgebras of finite powers. In this class we consider a smallest
-algebra admitting an action without a fixed point. We first exclude
-intermediate invariant tolerances (Section~\ref{sec:minimal}). A bound
-on the prime divisors of certain permutation orders then lets us
-separate minimal congruences and prove simplicity
-(Section~\ref{sec:simplicity}). We remove the invariance condition on
-tolerances (Section~\ref{sec:tolerances}) and show that in a minimal
-representation one coordinate already determines the image
-(Section~\ref{sec:lifts}). This recovers the bound \(d\) needed for
-the orbit argument. Section~\ref{sec:sharp} gives the sharpness
-examples and a finite test. Section~\ref{sec:examples} illustrates
-why several weaker conditions in the proof would be insufficient.
+\begin{theorem}[Arity tests]\label{thm:tests}
+Let \(d\geq1\) and \(r\in\mathbb Z_{>0}\cup\{\infty\}\).
+Then \(J\) forces \([r]\) on \(d\) points if and only if every
+nontrivial finite simple group \(G\) with \(w(G)\leq d\) and
+\(\mu(G)\leq r\) satisfies
+\begin{equation}\label{eq:hit}
+                         J\cap S(G)\ne\varnothing .
+\end{equation}
+The criterion is unchanged if the hypotheses in arities \(j\in J\)
+are local. For each \(x\in D^j\) one may choose a separate operation
+in the clone constant on all permutations of \(x\). The conclusion
+still requires one operation per arity working on all inputs.
+
+The possible first missing symmetric arities on \(d\) points are exactly
+the numbers \(\mu(G)\) with \(w(G)\leq d\). All are attained by
+idempotent clones.
+\end{theorem}
+
+For \(G=C_p\) of prime order, \(w(G)=\mu(G)=p\) and \(S(G)=p\mathbb Z_{\geq0}\).
+The two size parameters differ for nonabelian groups. For example,
+on the union of the primitive \(A_5\)-sets, one per isomorphism
+class, the orbit sizes are \(5,6,10\) \cite[Appendix~A.1]{MS}.
+Here \(\mu(A_5)=5\) and \(w(A_5)=21\). The latter is the minimum size
+of an \(A_5\)-action without a common fixed point in which \emph{every
+proper subgroup} fixes a point. The natural five-point action fails
+this last condition.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cutoff} from Theorem~\ref{thm:tests}]
+A nonabelian simple group has at least two classes of maximal subgroups.
+Otherwise the conjugates of one proper subgroup \(M\) would cover \(G\),
+since every cyclic subgroup is proper. At most \([G:M]\) conjugates,
+all containing the identity, cover fewer than \(|G|\) elements.
+Thus \(2\mu(G)\leq w(G)\). If \(w(G)\leq d\), Bertrand's postulate
+gives a prime strictly between \(\mu(G)\) and \(2\mu(G)\), so
+\(\mu(G)<p_d\). The maximum possible first omission is therefore
+attained by \(C_{p_d}\).
+\end{proof}
+
+\paragraph{The role of the group.}
+Carvalho and Krokhin \cite[Theorem~2]{CK} turn a missing symmetric
+term into an action without a common fixed point on a free algebra.
+Meyer and Starke \cite[Definition~4.5, Lemmas~4.6, 4.8, 4.9 and
+Theorem~4.10]{MS} use the union of primitive actions
+\[
+                        P(G)=\coprod_i G/M_i
+\]
+to exhibit a simple group obstruction for finite relational structures.
+They also compute the missing arities of its equivariant operations
+\cite[Lemma~A.4]{MS}. Meyer \cite[Theorem~6.2 and Appendix~A]{M}
+studies implications between permutation group conditions without a
+prescribed domain size. All numbering in \cite{MS,M} refers to the
+indicated PDF versions.
+
+For the all-arity conclusion one can already combine Brady's
+criterion with the minimal-action argument of Meyer and Starke.
+Indeed, on the idempotent algebra one starts with a subquotient
+whose automorphism group has no common fixed point. Minimizing the
+algebra and then the group as in Section~\ref{sec:minimal} gives
+the orbits \(G/M_i\), and hence the bound \(w(G)\leq d\).
+This also gives the upper bound in Theorem~\ref{thm:cutoff}.
+
+For a finite target interval, two bounds must hold for the
+\emph{same} group. Starting with a missing arity \(m\), we keep
+the group a quotient of a subgroup of \(\mathfrak S_m\), which gives
+\(\mu(G)\leq m\). But the free algebra can be much larger than \(D\).
+After treating missing binary symmetry separately, we pass to the
+idempotent operations on a retract. We show that a smallest obstruction
+within this family of groups already occurs on a subquotient of that
+idempotent algebra. Its disjoint orbits \(G/M_i\) again give
+\(w(G)\leq d\).
+
+The key step is simplicity. The translates of one minimal nonzero
+congruence, if distinct, either allow independent choices in a direct product or
+give commuting translations. In the latter case, a prime common to
+the translation group and the acting group would give a smaller
+obstruction on a single congruence class. In the coprime case we can
+average. Tolerances then force every nonconstant coordinate of a
+minimal representation to determine the quotient map.
+
+The reduction to idempotence preserves arities but can change the
+subquotients. In Section~\ref{sec:square} we return to the original
+signature and answer the power-bound question of Carvalho and
+Krokhin \cite[Section~6]{CK}. Two coordinates suffice even with
+an involution, and one can fail. A single evaluation of a term
+need only respect the group action. A congruence then recovers the
+algebra. With binary symmetry and a nontrivial unary group on the
+retract, we find such an evaluation by studying an affine orbit.
+
+The square bound also gives short certificates for the failure
+of the all-arity condition. Section~\ref{sec:complexity} proves
+coNP-completeness for algebras given by operation tables. The
+reduction encodes a clique as a subalgebra on which a translation
+has no fixed point. The same construction works for cyclic terms.
 
 \section{Term tables and fixed points}\label{sec:tables}
 
-Let \(A\) be an algebra on a nonempty finite set \(D\) with basic
+Let \(A\) be an algebra on a nonempty finite set \(D\) of size \(d\geq1\) with basic
 operations of positive arity. A term is formed from variables by applying
 the basic operations. We allow unused variables. Operations in a power
 act coordinatewise. A subalgebra is a nonempty subset closed under the
@@ -120,94 +214,102 @@ and under homomorphic images, by composing surjections. Every identity
 of \(A\) holds throughout \(\mathcal C\), by coordinatewise evaluation,
 restriction and surjectivity.
 
+A \emph{section} of a finite group is a quotient of a subgroup, up to
+isomorphism. Sections of sections are sections, by taking inverse
+images under the quotient map. Let \(\mathcal G\) be a family of
+finite groups closed under taking sections. An action on an algebra
+will always be by automorphisms. A fixed point means a point fixed by
+the entire group, and an action need not be faithful.
+
+For a finite group \(H\), a \emph{regular \(H\)-term} is a term with
+variables indexed by \(H\), invariant under all left translations of
+the indices. A \emph{cyclic term} of arity \(m\) means a regular
+\(C_m\)-term, with no additional idempotence requirement. For the
+fixed-point criterion in the idempotent cyclic case see
+\cite[Proposition~2.1]{BKM}, and for regular terms see
+\cite[Lemmas~10 and~13]{KK}. We recall the term-table argument of \cite[Theorem~2]{CK} in a form
+that keeps track of the groups.
+
 \begin{proposition}[Fixed-point criterion]\label{prop:criterion}
-The algebra \(A\) has symmetric term operations of every positive arity
-if and only if every finite group acting by automorphisms on any
-\(B\in\mathcal C\) has a common fixed point in \(B\). The action need
-not be faithful.
+The following are equivalent.
+\begin{enumerate}
+\item \(A\) has a regular \(H\)-term for each \(H\in\mathcal G\).
+\item Each action of \(H\in\mathcal G\) on \(B\in\mathcal C\)
+      has a fixed point.
+\end{enumerate}
+For a positive integer \(r\) and the family of sections of \(\mathfrak S_r\),
+these conditions are equivalent to the existence of symmetric terms
+in arities \(1,\ldots,r\). For the family of all finite groups they
+are equivalent to the existence of symmetric terms of all positive
+arities.
 \end{proposition}
 
 \begin{proof}
-Suppose first that the terms exist. List the distinct elements of any
-orbit as \(z_1,\ldots,z_j\). A symmetric \(j\)-ary term of \(A\) remains
-symmetric on \(B\). Its value on this list is fixed, since each group
-element commutes with the term and permutes the list.
+A regular \(H\)-term evaluated on \((hz)_{h\in H}\) for any \(z\in B\)
+gives a fixed point. Conversely, let a finite group \(H\) act on a
+nonempty finite index set \(I\). In \(A^{D^I}\) the subalgebra \(F_I\)
+generated by the columns \(\pi_i(x)=x_i\) consists precisely of
+term tables. Indeed, these tables contain the columns and are closed
+under pointwise operations, and every term is built from the columns.
+With \((gx)_i=x_{g^{-1}i}\) and \((gt)(x)=t(g^{-1}x)\), row permutations
+commute with all pointwise operations and send \(\pi_i\) to \(\pi_{gi}\).
+A fixed table thus gives one term invariant on \emph{all} inputs.
+Take \(I=H\) with the regular action for the converse. Taking
+\(I=[m]\) with the natural action of \(\mathfrak S_m\) also gives the
+asserted symmetric terms from condition~2.
 
-Conversely, fix \(m\geq 1\). In \(A^{D^m}\) take the subalgebra \(F_m\)
-generated by the columns \(\pi_i(x)=x_i\), \(1\leq i\leq m\). It consists
-exactly of the tables of \(m\)-ary terms. Indeed, every term table belongs
-to \(F_m\) by induction on the term, and the set of such tables contains
-the columns and is closed under the pointwise operations.
-
-For \(g\in\mathfrak S_m\), \(x\in D^m\) and a table \(t\), put
-\[
-    (gx)_i=x_{g^{-1}(i)},\qquad (gt)(x)=t(g^{-1}x).
-\]
-Reindexing the rows commutes with the pointwise operations and sends
-\(\pi_i\) to \(\pi_{g(i)}\). Hence this action restricts to an action
-by automorphisms on \(F_m\). Since \(F_m\in\mathcal C\), we obtain a
-fixed table \(t\). The equality \(t(gx)=t(x)\) holds for every \(g\)
-and every \(x\), so the same term works on all multisets. In particular,
-if each input position is used in turn as the first argument, the
-resulting vector is constant across all positions, even those carrying
-distinct values.
+To go back from symmetric terms through \(r\), suppose a section \(H\)
+of \(\mathfrak S_r\) acts without a fixed point on some \(B\in\mathcal C\).
+Choose such an \(H\) of least order. Every proper subgroup fixes a
+point. Write \(H\) as an image of \(L\leq\mathfrak S_r\).
+If a point stabilizer in \(L\) still maps onto \(H\), restrict to it
+and discard that point. This must stop since \(H\ne1\).
+The image \(U<H\) of a remaining point stabilizer has index at most
+\(r\), by the orbit formula. The orbit of a point of \(B\) fixed by
+\(U\) has size \(j\leq r\). Applying a symmetric \(j\)-ary term to
+that orbit gives a fixed point, a contradiction. For all arities
+we can use any orbit directly.
 \end{proof}
 
-An operation \(f\) is \emph{idempotent} if \(f(x,\ldots,x)=x\).
-The following is the main assertion of the proof.
+In particular, for finite \(r\), a nontrivial finite simple group \(G\) is a section of
+\(\mathfrak S_r\) exactly when \(\mu(G)\leq r\). The stabilizer
+argument gives one direction, since any proper subgroup lies in a
+maximal one. Conversely the action on cosets of a proper subgroup of least
+index is faithful by simplicity.
 
-\begin{proposition}[Fixed points from bounded arities]
-\label{prop:fixed}
-Let \(d=|D|\geq 2\) and \(A=(D,f_1,\ldots,f_d)\), where each \(f_j\)
-is idempotent and symmetric of arity \(j\). For every
-\(B\in\mathbf{HS}(A^{\mathrm{fin}})\) and every finite group \(G\)
-acting on \(B\) by automorphisms, there is \(z\in B\) with \(gz=z\)
-for all \(g\in G\).
+\begin{theorem}[Localization]\label{thm:loc}
+Let \(\mathcal G\) be closed under sections and let \(A\) be a finite
+idempotent algebra with a commutative binary
+term \(b\). Suppose some \(G\in\mathcal G\) acts without a fixed point on
+some \(B\in\mathcal C\). Choose such a pair minimizing first \(|B|\)
+and then \(|G|\). Then \(G\) is simple, \(B\) has no tolerances other
+than equality and \(B^2\), and \(B\in\mathbf{HS}(A)\).
+The \(G\)-set \(B\) contains a copy of \(P(G)\).
+\end{theorem}
+
+Here \(\mathbf{HS}(A)\) denotes the homomorphic images of subalgebras
+of \(A\) itself. We prove Theorem~\ref{thm:loc} in
+Sections~\ref{sec:minimal}--\ref{sec:lifts}. In particular it gives
+the following form of the bounded-arity assertion.
+
+\begin{proposition}[Fixed points from bounded arities]\label{prop:fixed}
+If a finite idempotent algebra on \(d\) points has symmetric terms
+in all arities through \(d\), every finite group action on every
+\(B\in\mathcal C\) has a fixed point.
 \end{proposition}
 
-\begin{proof}[Proof of Theorem~\ref{thm:cutoff} from Proposition~\ref{prop:fixed}]
-We argue by induction on \(d\). On a singleton every projection is
-symmetric. Let \(d\geq 2\) and choose symmetric \(s_j\in K\) of arity
-\(j\) for \(1\leq j\leq d\).
-
-Suppose \(K\) contains a noninjective unary operation \(u\). The iterate
-\(e=u^{d!}\) maps each point onto a cycle and fixes every cycle point,
-since each cycle length divides \(d!\) and every tail has length less
-than \(d\). Thus \(e\) retracts \(D\) onto a nonempty set
-\(E=e(D)\subseteq u(D)\subsetneq D\). The operations
-\[
-        (e\circ f)|_{E^n},\qquad f\in K\text{ of arity }n,\quad n\geq 1,
-\]
-form a clone on \(E\). They include the projections because \(e\) fixes
-\(E\). To compose them, substitute the lifts \(e\circ f_i\) of the
-inner operations into the outer \(f\) and postcompose with \(e\).
-The lifts take values in \(E\), so restriction gives the desired
-composition. The restrictions \((e\circ s_j)|_{E^j}\) supply symmetric
-witnesses for \(1\leq j\leq |E|\).
-By induction this clone has symmetric operations of every arity.
-If \((e\circ f)|_{E^m}\) is symmetric, so is the operation in \(K\)
-given by
-\[
-             (x_1,\ldots,x_m)\longmapsto
-             e\bigl(f(e(x_1),\ldots,e(x_m))\bigr).
-\]
-
-Otherwise all unary members of \(K\) are permutations. In particular
-\(\delta_j(x)=s_j(x,\ldots,x)\) is a permutation whose inverse belongs
-to \(K\), since \(\delta_j^{-1}=\delta_j^{d!-1}\). Hence
-\(f_j=\delta_j^{-1}\circ s_j\) is symmetric and idempotent. For the
-algebra \(A=(D,f_1,\ldots,f_d)\), Propositions~\ref{prop:criterion}
-and~\ref{prop:fixed} give symmetric term operations of every positive
-arity. All these operations belong to \(K\).
+\begin{proof}
+The singleton case is immediate. Otherwise the binary term is available.
+A smallest obstruction for all finite groups would have at most \(d\)
+points by Theorem~\ref{thm:loc}. Averaging any orbit by the corresponding
+symmetric term gives a fixed point.
 \end{proof}
 
 \section{A minimal action and its invariant tolerances}\label{sec:minimal}
 
-Fix \(A\) as in Proposition~\ref{prop:fixed} and write \(b=f_2\).
-We use the same symbols on all members of \(\mathcal C\), where the
-operations are still idempotent and symmetric. Suppose the proposition
-fails. Choose a pair \((B,G)\) witnessing failure with \(|B|\) least.
-In particular \(|B|\geq 2\).
+Fix \(A,B,G\) as in Theorem~\ref{thm:loc}. We have \(|B|\geq2\).
+The action is faithful by minimality of \(|G|\), since its image is a
+section, and every proper subgroup of \(G\) fixes a point of \(B\).
 
 A relation on \(B\) is \emph{compatible} if it is closed under the
 basic operations applied coordinatewise. A \emph{congruence} is a
@@ -223,6 +325,14 @@ were invariant, the induced action on the smaller algebra \(B/\theta\)
 would have a fixed class. Each class is a subalgebra by idempotence,
 so this class would contradict (i).
 \end{enumerate}
+
+It follows that \(G\) is simple. For a nontrivial proper normal
+subgroup \(N\), its fixed set would be nonempty, \(G\)-invariant
+and closed under every operation, hence all of \(B\) by (i). This
+contradicts faithfulness. Also, for each maximal subgroup \(M_i\)
+a point fixed by \(M_i\) has stabilizer exactly \(M_i\). Nonconjugate
+stabilizers give disjoint orbits, providing the asserted copy of
+\(P(G)\) in \(B\).
 
 A \emph{tolerance} is a reflexive symmetric compatible binary relation.
 For a tolerance \(T\) and \(k\geq 1\), the pairs joined by a \(T\)-path
@@ -245,18 +355,18 @@ by finiteness. Every two points have a common \(T^k\)-neighbor, since
 
 \smallskip
 \noindent\emph{Increasing the arity.}
-Consider, for \(h\geq 2\), proper compatible \(G\)-invariant relations
-\(R\subsetneq B^h\) that are symmetric in their positions and contain
-every tuple with a repeated entry. The relation \(T^k\) is one such
-relation. For any such \(R\), the set
+Consider compatible \(G\)-invariant relations \(R\subsetneq B^h\),
+\(h\geq 2\), symmetric in their positions and containing every tuple
+with a repeated entry. One example is \(T^k\). For each such \(R\)
+the center
 \[
   Z(R)=\{c\in B:(c,x_2,\ldots,x_h)\in R
                      \text{ for all }x_2,\ldots,x_h\in B\}
 \]
-is empty. Indeed it is invariant and proper. To see closure, append
-the same arbitrary tail to several members and apply a basic operation.
-Idempotence preserves the tail. Thus a nonempty \(Z(R)\) would
-contradict (i).
+is empty. Indeed, \(Z(R)\) is invariant and proper. To check closure,
+append the same arbitrary tail to each input in \(Z(R)\). Compatibility
+puts the output in \(R\) with that tail unchanged by idempotence.
+Thus (i) excludes a nonempty center.
 
 For \(n\geq h\) let \(S_n(R)\) consist of the lists
 \((x_1,\ldots,x_n)\) for which a \emph{single} \(y\in B\) satisfies
@@ -264,28 +374,25 @@ For \(n\geq h\) let \(S_n(R)\) consist of the lists
   (x_{i_1},\ldots,x_{i_{h-1}},y)\in R
        \qquad\text{whenever }1\leq i_1<\cdots<i_{h-1}\leq n.
 \end{equation}
-This relation is symmetric and invariant. It is compatible, since
-applying a basic operation to the witnesses gives a witness for the
-output. We have \(R\subseteq S_h(R)\) by taking \(y=x_1\).
-Indeed, a choice omitting the first position recovers the original
-tuple up to order, and any other choice repeats \(x_1\).
-Some \(S_n(R)\) is proper. A witness for a list containing \(h-1\)
-copies of every element would belong to \(Z(R)\).
+The relation is symmetric and invariant. Applying a basic operation
+to the witnesses gives a witness for the output, proving compatibility.
+For a tuple in \(R\), take \(y=x_1\). Omitting the first position
+recovers the tuple up to order, and any other omission repeats \(x_1\).
+Thus \(R\subseteq S_h(R)\). Some \(S_n(R)\) is proper, since a witness
+for a list with \(h-1\) copies of every element would lie in \(Z(R)\).
 
 If \(S_h(R)=B^h\), take the least \(n>h\) with \(S_n(R)\) proper.
-Every list of length \(n\) having a repetition belongs to \(S_n(R)\).
+Every list of length \(n\) with a repetition lies in \(S_n(R)\).
 Delete one of two equal entries and use a witness for the shorter list.
-Any choice in \eqref{eq:witness} using both copies already contains a
-repetition. Every other choice can be made in the shorter list, up to
-order. Thus \(S_n(R)\) is a relation of the required kind at a larger
-arity.
+A choice in \eqref{eq:witness} either uses both copies, hence repeats
+an entry, or occurs up to order in the shorter list.
 
-For \(R=T^k\) the common-neighbor property gives \(S_2(R)=B^2\).
-Consequently there is such a relation of arity at least three.
-Choose one of largest arity \(h\), then of largest cardinality at that
-arity. This is possible because \(h\leq |B|\) for any proper relation
-containing all repeated tuples. Now \(S_h(R)\) is proper by maximality
-of \(h\), and contains \(R\), so maximality of cardinality gives
+For \(R=T^k\) the common-neighbor property gives \(S_2(R)=B^2\),
+so this construction yields a relation of the required kind of arity
+at least three. Every such relation omits a tuple of distinct entries,
+so \(h\leq |B|\). Choose \(R\) maximizing first \(h\), then \(|R|\).
+Maximality of \(h\) makes \(S_h(R)\) proper. Since \(R\subseteq S_h(R)\),
+maximality of \(|R|\) gives
 \begin{equation}\label{eq:maximal}
                          S_h(R)=R.
 \end{equation}
@@ -322,87 +429,83 @@ every position, contrary to \eqref{eq:maximal}.
 
 \section{Term equalities and simplicity}\label{sec:simplicity}
 
-To pass from invariant congruences to arbitrary congruences we need a
-restriction on the propagation of equalities. For an algebra \(X\),
-consider the condition
+Pairwise disjointness above equality does not ensure that a family of
+minimal congruences can be separated by quotients. We first describe
+the alternative. For a congruence \(\alpha\) on an algebra \(X\),
+consider the following propagation rule for all terms \(t\) in two
+lists of variables and all lists of matching lengths in \(X\).
 \begin{equation}\label{eq:term}
-   t(\mathbf p,\mathbf x)=t(\mathbf p,\mathbf y)
-       \quad\Longrightarrow\quad
-   t(\mathbf q,\mathbf x)=t(\mathbf q,\mathbf y).
+ \mathbf x\mathrel{\alpha}\mathbf y,\quad
+ t(\mathbf p,\mathbf x)=t(\mathbf p,\mathbf y)
+ \quad\Longrightarrow\quad
+ t(\mathbf q,\mathbf x)=t(\mathbf q,\mathbf y).
 \end{equation}
-It is to hold for every term \(t\) in two lists of variables, all
-\(\mathbf p,\mathbf q\in X^r\) and all \(\mathbf x,\mathbf y\in X^s\),
-where \(r,s\geq 1\) are arbitrary. One may keep parameters fixed by
-using equal entries in the corresponding positions.
+The relation on lists is coordinatewise. Parameters are allowed since
+one can keep entries fixed. This is the term condition for
+centralization of \(\alpha\) by the universal congruence.
 
-\begin{lemma}[Term equalities]\label{lem:term}
-No \(X\in\mathcal C\) with \(|X|\geq 2\) satisfies \eqref{eq:term}.
+\begin{lemma}[Translations]\label{lem:term}
+Let \(X\) be finite and idempotent with a commutative binary term \(b\).
+Suppose congruences \(\alpha_1,\ldots,\alpha_s\) have full join and
+each satisfies \eqref{eq:term}. There is an abelian group \(T\) of
+automorphisms acting regularly on \(X\), normalized by all automorphisms
+permuting the family. It is generated by translations \(\tau_{xy}\)
+for \(x\mathrel{\alpha_i}y\), each taking \(x\) to \(y\) and preserving
+their \(\alpha_i\)-class.
 \end{lemma}
 
 \begin{proof}
-Suppose \(X\) does. For \(a\in X\) let \(L_a(z)=b(z,a)\).
-If \(b(x,a)=b(y,a)\), apply \eqref{eq:term} to the term
-\((s,z)\mapsto b(z,s)\), replacing \(a\) by \(x\) and also by \(y\).
-Idempotence and commutativity give
-\[
-                  x=b(x,x)=b(y,x)=b(x,y)=b(y,y)=y.
-\]
-Every \(L_a\) is therefore a permutation of \(X\). For fixed \(z\),
-the map \(a\mapsto L_a(z)=L_z(a)\) is injective, so distinct parameters
-give distinct permutations.
+Write \(L_z(u)=b(u,z)\). For \(x\mathrel{\alpha_i}y\), an equality
+\(L_z(x)=L_z(y)\) propagates to \(z=x\) and \(z=y\), giving
+\(x=b(x,y)=y\). Thus \(L_z\) is injective on each \(\alpha_i\)-class
+and permutes the class containing \(z\).
 
-Put \(N=|X|!\) and form the term
-\[
-                  W(a,c,z)=L_a L_c^{N-1}(z),
-\]
-where the rightmost map acts first. Since every cycle length of \(L_c\)
-divides \(N\), we have \(W(a,a,z)=z\). Fix distinct \(a,c\). Then
-\(w=W(a,c,\cdot)=L_aL_c^{-1}\) is a nonidentity permutation.
+In fact, all \(L_z\) are permutations of \(X\). If
+\(x\mathrel{\alpha_j}y\), there is \(v\) in that class with
+\(L_v(x)=L_x(v)=y\). Hence \(L_v\) injects \([x]_{\alpha_i}\) into
+\([y]_{\alpha_i}\) for \emph{every} \(i\). Reversing the step gives
+equal sizes. Since the join is full, any two points are connected by
+such steps, so all classes of each fixed \(\alpha_i\) have equal size.
+Consequently the image of \(L_z\) contains every class of every
+\(\alpha_i\) that it meets, and is all of \(X\).
 
-We claim that the order \(r\) of \(w\) divides \(d!\), even when
-\(|X|>d\). Choose a surjective homomorphism \(h\colon P\to X\) with
-\(P\leq A^I\) and lift \(a,c\) to \(P\). The term \(W\) with these
-lifts as parameters induces a self-map of \(P\). At each coordinate
-it applies a unary map \(\ell\colon D\to D\) to that input coordinate.
-Every such map satisfies
+For \(N=|X|!\) define a term by
 \[
-                       \ell^{d+d!}=\ell^d,
+              m(u,v,w)=b(L_v^{N-1}(u),L_v^{N-1}(w)).
 \]
-since after \(d\) steps every trajectory lies on a cycle of length
-dividing \(d!\). Thus the lifted map \(\widetilde w\) satisfies the
-same identity on \(P\). Since \(h\widetilde w=wh\) and \(h\) is onto,
-we obtain \(w^{d+d!}=w^d\). Cancelling \(w^d\) gives \(w^{d!}=1\).
+Since \(L_v^{N-1}=L_v^{-1}\) and \(L_v(v)=v\), we have
+\(m(u,v,v)=m(v,v,u)=u\).
+For \(x\mathrel{\alpha_i}y\) put \(\tau_{xy}(u)=m(u,x,y)\).
+Since \(\tau_{xy}=L_{L_x^{-1}(y)}\circ L_x^{-1}\), it is a permutation
+taking \(x\) to \(y\), and as a polynomial
+it maps their class onto itself.
 
-For \(k\geq 1\) let \(W_k(s,t,z)\) denote the \(k\)-fold iterate
-in the last variable, keeping \(s,t\) fixed. Then \(W_k(a,c,z)=w^k(z)\)
-and \(W_k(a,a,z)=z\). We apply \eqref{eq:term} twice.
+Write \(\tau=\tau_{xy}\). If a term \(t(\mathbf r,z)\) with parameters
+satisfies \(t(\mathbf p,x)=x\) and \(t(\mathbf p,y)=y\) at some list
+\(\mathbf p\), then
+\begin{equation}\label{eq:transport}
+               \tau t(\mathbf r,x)=t(\mathbf r,y)
+                    \qquad\text{for all }\mathbf r.
+\end{equation}
+Apply \eqref{eq:term} to
+\(m(t(\mathbf r,z_1),z_2,z_3)\) with second lists \((x,x,y)\)
+and \((y,y,y)\). At \(\mathbf r=\mathbf p\) both values are \(y\),
+so they agree for every \(\mathbf r\).
 
-First, if \(w^k(z)=z\) at any point, then
-\(W_k(a,c,z)=W_k(a,a,z)\). Taking \(z\) as the first list and comparing
-the second lists \((a,c)\) and \((a,a)\), we obtain the equality at
-every point. Hence \(w^k\) is the identity whenever it has a fixed point.
-
-Second, each \(w^k\) commutes with every \(f_j\). Given
-\(z_1,\ldots,z_j\in X\), put \(y=f_j(z_1,\ldots,z_j)\). In the term
+For a basic \(j\)-ary operation \(f\), apply \eqref{eq:transport} to
 \[
-        f_j\bigl(W_k(s,t,z_1),\ldots,W_k(s,t,z_j)\bigr)
+       f\bigl(m(r_1,x,z),\ldots,m(r_j,x,z)\bigr).
 \]
-compare the list \((z_1,\ldots,z_j)\) with \((y,\ldots,y)\).
-At \((s,t)=(a,a)\) both values are \(y\), by idempotence. By
-\eqref{eq:term} they agree at \((s,t)=(a,c)\), which gives
+At \(r_1=\cdots=r_j=x\) this is \(z\) by idempotence, so \(\tau\)
+commutes with \(f\). Applying \eqref{eq:transport} instead to
+\(m(m(r_1,x,z),r_2,r_3)\), again at the all-\(x\) list, gives
 \[
-             f_j(w^k z_1,\ldots,w^k z_j)=w^k y.
+                \tau m(u,v,w)=m(\tau u,v,w).
 \]
-
-Choose a prime \(p\) dividing \(r>1\). Since \(r\mid d!\), we have
-\(p\leq d\). The permutation \(\sigma=w^{r/p}\) has order \(p\) and
-therefore has no fixed point by the first application. Yet for any
-\(z\in X\) the element
-\[
-                    f_p(z,\sigma z,\ldots,\sigma^{p-1}z)
-\]
-is fixed by \(\sigma\), since commuting \(\sigma\) past \(f_p\)
-cyclically permutes the arguments. This is a contradiction.
+Thus all generators commute. They act transitively by the full join.
+An element fixing one point fixes all its translates, so the action
+is regular. Conjugation by an automorphism \(g\) permuting the
+congruences sends \(\tau_{xy}\) to \(\tau_{gx,gy}\), as required.
 \end{proof}
 
 \begin{lemma}[Simplicity]\label{lem:simple}
@@ -414,38 +517,40 @@ and \(\nabla\), even without the invariance assumption.
 Choose a minimal congruence strictly above \(\Delta\) and list its
 distinct \(G\)-translates as \(\alpha_1,\ldots,\alpha_s\). They are
 all minimal above \(\Delta\), so \(\alpha_i\cap\alpha_j=\Delta\)
-for \(i\ne j\). If \(s=1\), property (ii) forces
-\(\alpha_1=\nabla\), and minimality of \(\alpha_1\) gives simplicity.
-Assume \(s\geq 2\).
+for \(i\ne j\). Their join is full by (ii). If \(s=1\), this proves
+simplicity. Assume \(s\geq2\) and put \(\beta_i=\bigvee_{j\ne i}\alpha_j\).
+A join consists of pairs connected by chains of steps in the indicated
+congruences. This connectivity relation is compatible by changing one
+argument at a time, and every upper bound contains it.
 
 \smallskip
 \noindent\emph{Separating the congruences.}
-For \(1\leq i\leq s\) put
+Suppose \(\alpha_i\subseteq\beta_i\) for one \(i\). Then
+\(\beta_i=\nabla\) for all \(i\) by transitivity on the indices.
+To verify \eqref{eq:term} for \(\alpha_i\), move from \(\mathbf p\)
+to \(\mathbf q\) one entry at a time along chains in the other
+congruences. At each list the two outputs are \(\alpha_i\)-related.
+If they agree before an \(\alpha_j\)-step, both new outputs are
+\(\alpha_j\)-related to the common predecessor, so they agree by
+\(\alpha_i\cap\alpha_j=\Delta\).
+
+Apply Lemma~\ref{lem:term} to \(B\). Each generator \(\tau_{xy}\) of
+\(T\) preserves a proper class, a smaller subalgebra by idempotence.
+Put \(n=\operatorname{ord}(\tau_{xy})\). If a prime \(p\) divided both \(n\)
+and \(|G|\), then \(\tau_{xy}^{n/p}\) would act freely on that class by regularity.
+But \(C_p\in\mathcal G\) by Cauchy's theorem, contradicting minimality
+of \(|B|\). Thus \(\gcd(|T|,|G|)=1\), since \(T\) is a quotient of the
+product of the cyclic groups of its commuting generators.
+
+Identify \(B\) with the additive group \(T\) by choosing an origin \(0\).
+Normalization gives \(g(t)=g(0)+\phi_g(t)\), with \(\phi_g\) the
+automorphism of \(T\) induced by conjugation. Multiplication by \(|G|\)
+is invertible on \(T\). Hence there is a unique \(u\) with
 \[
-                       \beta_i=\bigvee_{j\ne i}\alpha_j.
+                    |G|u=\sum_{g\in G}g(0).
 \]
-This join consists of pairs connected by a chain of steps in the
-\(\alpha_j\) with \(j\ne i\). Indeed, connectivity is an equivalence
-relation and is compatible by changing one argument of a basic
-operation at a time along such chains. Every congruence containing the
-indicated relations contains all these pairs.
-
-We claim \(\alpha_i\nsubseteq\beta_i\). Otherwise let \(X\) be a
-nonsingleton \(\alpha_i\)-class. It belongs to \(\mathcal C\), being
-a subalgebra of \(B\) by idempotence. To verify \eqref{eq:term} on
-\(X\), take any term and lists as in that condition and assume equality at
-\(\mathbf p\). Corresponding entries of \(\mathbf p,\mathbf q\) are
-\(\alpha_i\)-related, hence \(\beta_i\)-related. Move from \(\mathbf p\)
-to \(\mathbf q\) one entry at a time along chains as above. The
-intermediate lists may lie outside \(X\).
-
-At each list \(\mathbf u\), the two values \(t(\mathbf u,\mathbf x)\)
-and \(t(\mathbf u,\mathbf y)\) are \(\alpha_i\)-related because the
-second lists are coordinatewise \(\alpha_i\)-related. If the two
-values agree before an \(\alpha_j\)-step, the two new values are each
-\(\alpha_j\)-related to their common predecessor. Thus the new values
-agree, since \(\alpha_i\cap\alpha_j=\Delta\). Equality propagates to
-\(\mathbf q\), contradicting Lemma~\ref{lem:term}.
+For \(h\in G\), \(|G|h(u)=\sum_g(hg)(0)\), so \(h(u)=u\),
+a contradiction. Thus \(\alpha_i\nsubseteq\beta_i\) for all \(i\).
 
 \smallskip
 \noindent\emph{Filling the product.}
@@ -488,8 +593,9 @@ the \(i\)-th factor to the \(g(i)\)-th by
 \]
 These maps define a product action for which \(\eta\) is equivariant.
 Every factor is smaller than \(B\), since each \(\beta_i\) contains
-some \(\alpha_j\) strictly above \(\Delta\). By minimality of \(|B|\),
-the stabilizer \(G_1=\{g\in G:g(1)=1\}\) fixes a class \(c_1\in B/\beta_1\).
+some \(\alpha_j\) strictly above \(\Delta\). The stabilizer
+\(G_1=\{g\in G:g(1)=1\}\) belongs to \(\mathcal G\), so by minimality
+of \(|B|\) it fixes a class \(c_1\in B/\beta_1\).
 For \(g(1)=i\), put \(c_i=gc_1\). If also \(g'(1)=i\), then
 \(g^{-1}g'\in G_1\), so this is well defined. For all \(h\in G\)
 we have \(hc_i=c_{h(i)}\). The tuple \((c_i)_i\) is therefore fixed,
@@ -503,13 +609,19 @@ A \emph{unary polynomial} of \(B\) is a term in one variable with
 elements of \(B\) allowed as parameters. It preserves every tolerance,
 since a parameter can be paired with itself. These parameters are used
 only to study relations on \(B\). They introduce no constant operations
-into \(K\) or into the construction of \(F_m\).
+into the term-table construction. For the general basic tolerance
+phenomenon see \cite[Theorem~B.5.3]{B}.
 
 \begin{lemma}[All tolerances]\label{lem:all}
 The only tolerances on \(B\) are \(\Delta\) and \(\nabla\).
 \end{lemma}
 
 \begin{proof}
+The intersection of all tolerances strictly above \(\Delta\) is a
+\(G\)-invariant tolerance, since \(G\) permutes this family. By
+Lemma~\ref{lem:invariant} it suffices to find an off-diagonal pair
+common to all of them.
+
 Among nonconstant unary polynomials choose \(p\) with image \(U=p(B)\)
 of least size. The identity is a candidate, and \(|U|\geq 2\).
 We first construct a unary polynomial retraction onto \(U\). Put
@@ -517,18 +629,15 @@ We first construct a unary polynomial retraction onto \(U\). Put
    x\equiv y\quad\Longleftrightarrow\quad
    p(q(x))=p(q(y))\quad\text{for every unary polynomial }q.
 \]
-This equivalence is preserved by all unary polynomials, by composition.
-Hence it is a congruence, as we may change the arguments of a basic
-operation one at a time with the other arguments fixed as parameters.
-Taking \(q\) to be the identity shows it is proper. By
-Lemma~\ref{lem:simple} it is equality.
+By composition every unary polynomial preserves this equivalence.
+Changing one argument at a time with the others fixed as parameters
+shows it is a congruence. It is proper (take \(q\) to be the identity),
+hence equality by Lemma~\ref{lem:simple}.
 
-Choose distinct \(a,a'\in U\). Some \(q\) gives
-\(p(q(a))\ne p(q(a'))\). Thus \(p\circ q\circ p\) is nonconstant
-with image contained in \(U\). By minimality its image is \(U\).
-It follows that \(p\circ q\) maps \(B\) into \(U\) and permutes
-\(U\). A positive power fixing \(U\) pointwise is the required
-retraction \(e\).
+Choose distinct \(a,a'\in U\) and \(q\) with \(p(q(a))\ne p(q(a'))\).
+Then \(p\circ q\circ p\) is nonconstant with image in \(U\), so
+\(p(q(U))=U\) by minimality. Thus \(p\circ q\) maps \(B\) into \(U\)
+and permutes \(U\). Hence \(e=(p\circ q)^{|U|!}\) retracts \(B\) onto \(U\).
 
 On \(U\) define
 \[
@@ -538,9 +647,9 @@ This operation is commutative and idempotent. For each \(c\in U\)
 the section \(\lambda_c(x)=x\star c\) is constant or a permutation
 of \(U\). Indeed, the map \(x\mapsto e(b(e(x),c))\) is a unary
 polynomial on \(B\) with image \(\lambda_c(U)\), so any nonconstant
-section is onto by minimality. A constant section has value \(c\)
-since \(c\star c=c\). There is at most one, since two such sections
-would give different values for the product of their indices.
+section is onto by minimality. A constant \(\lambda_c\) has value \(c\)
+by idempotence. If \(\lambda_{c'}\) is also constant, then
+\(c=c'\star c=c\star c'=c'\).
 
 Let \(T\) be any tolerance strictly above \(\Delta\). Its transitive
 closure is full by Lemma~\ref{lem:simple}. Applying \(e\) to a path
@@ -564,71 +673,269 @@ For every \(t\in U\) we have
 \]
 As \(\lambda_a\) is a permutation, this gives \(\{c\}\times U\subseteq T\).
 
-The set \(U\), the operation \(\star\), and the possible index \(c\)
-were chosen independently of \(T\). Thus in either case all tolerances
-strictly above \(\Delta\) share an off-diagonal pair. Their intersection
-is a tolerance and is \(G\)-invariant, since \(G\) permutes this family.
-By Lemma~\ref{lem:invariant} the intersection is \(\nabla\).
+Since \(U\), \(\star\) and the possible index \(c\) are independent
+of \(T\), either case gives the required common pair. The intersection
+is therefore \(\nabla\).
 \end{proof}
 
 \section{Lifting along one coordinate}\label{sec:lifts}
 
-\begin{proof}[Proof of Proposition~\ref{prop:fixed}]
-Continue with the minimal pair \((B,G)\) of Section~\ref{sec:minimal}.
+\begin{proof}[Proof of Theorem~\ref{thm:loc}]
+It remains to descend from a power to one coordinate. For strictly
+simple algebras a related argument uses the absence of proper
+nonsingleton subalgebras \cite[Lemma~1.5.9]{B}. Here it is the
+absence of intermediate tolerances that controls the fibers.
 Write \(h\colon P\to B\) for a surjective homomorphism with
 \(P\leq A^I\), \(I\) finite. By restriction, choose \(P\) minimal
 under inclusion among subalgebras still mapping onto \(B\).
 Since \(|B|\geq 2\), some coordinate \(i\in I\) is nonconstant on \(P\).
 
-For \(k\geq 2\) put \((x_1,\ldots,x_k)\in R_k\) if there are lifts
-\(p_1,\ldots,p_k\in P\) with
+Write \(\pi_i(p)=p(i)\) and \(P_c=\{p\in P:p(i)=c\}\) for \(c\in\pi_i(P)\).
+Each fiber \(P_c\) is proper since \(\pi_i\) is nonconstant, and closed
+by idempotence. Thus \(h(P_c)\ne B\) by minimality of \(P\).
+For \(k\geq 2\) put
 \[
-        h(p_j)=x_j\quad(1\leq j\leq k),\qquad
-        p_1(i)=\cdots=p_k(i).
+                  R_k=\bigcup_{c\in\pi_i(P)} h(P_c)^k.
 \]
-The relations \(R_k\) are symmetric in the positions and compatible.
-Indeed, combine lists of lifts by a basic operation, position by
-position. At coordinate \(i\) the operation receives the same inputs
-in each position, and \(h\) sends the resulting list to the required
-output. In particular \(R_2\) is a tolerance, since we may repeat
-a lift.
+A tuple lies in \(R_k\) precisely when its entries have lifts in a
+single fiber. Each \(R_k\) is symmetric and compatible. Since \(h\) is
+a homomorphism, applying a basic \(j\)-ary operation \(f\) positionwise to lists of lifts in
+\(P_{c_1},\ldots,P_{c_j}\) gives lifts of the output in \(P_{f(c_1,\ldots,c_j)}\).
+Repeating a lift gives reflexivity of \(R_2\), so \(R_2\) is a tolerance.
 
-We claim \(R_2=\Delta\). Otherwise \(R_2=\nabla\) by
-Lemma~\ref{lem:all}. Suppose \(k\geq 3\) and \(R_{k-1}=B^{k-1}\).
-Then \(R_k\) contains every tuple with a repetition, by duplicating
-a lift. For fixed \(a_1,\ldots,a_{k-2}\in B\) consider
+No fiber maps onto \(B\), so a tuple listing \(B\) once lies outside
+\(R_{|B|}\). Let \(k\geq 2\) be least with \(R_k\ne B^k\). We claim
+\(k=2\), as is immediate if \(|B|=2\).
+
+If \(k\geq 3\), then \(R_{k-1}=B^{k-1}\). Duplicating a lift shows
+that \(R_k\) contains every tuple with a repetition. For arbitrary
+\(a_1,\ldots,a_{k-2}\in B\) consider
 \[
        T=\{(x,y)\in B^2:(a_1,\ldots,a_{k-2},x,y)\in R_k\}.
 \]
-This relation is compatible by idempotence on the fixed positions.
-It is symmetric and reflexive, and contains \((a_1,y)\) for every
-\(y\in B\). In particular it contains an off-diagonal pair.
-Lemma~\ref{lem:all} gives \(T=\nabla\). Since the fixed list was
-arbitrary, \(R_k=B^k\).
+Idempotence on the fixed positions gives compatibility. The relation
+is symmetric, and repeated entries give both reflexivity and
+\((a_1,y)\in T\) for every \(y\in B\). Thus \(T\) is a tolerance
+containing an off-diagonal pair. Lemma~\ref{lem:all} gives \(T=\nabla\)
+for every prefix, contradicting \(R_k\ne B^k\).
 
-Thus \(R_{|B|}\) is full, including the case \(|B|=2\) already covered
-by the assumption on \(R_2\). Listing the elements of \(B\) once each
-gives \(c\in D\) such that the fiber
+Hence \(R_2\) is proper, so \(R_2=\Delta\) by Lemma~\ref{lem:all}.
+Equivalently, \(p(i)=q(i)\) implies \(h(p)=h(q)\). We obtain
 \[
-                       \{p\in P:p(i)=c\}
+  h=\bar h\circ\pi_i,\qquad
+  \bar h\colon\pi_i(P)\to B,\qquad \bar h(p(i))=h(p).
 \]
-maps onto \(B\). This fiber is a subalgebra by idempotence and is
-proper because \(i\) is nonconstant. This contradicts the choice of
-\(P\) and proves the claim.
+Since \(h\) and \(\pi_i\colon P\to\pi_i(P)\) are surjective
+homomorphisms, so is \(\bar h\). In particular
+\(|B|\leq|\pi_i(P)|\leq d\).
 
-It follows that \(p(i)=q(i)\) implies \(h(p)=h(q)\) for all \(p,q\in P\).
-Thus \(p(i)\mapsto h(p)\) is a well-defined surjection from a subset
-of \(D\) onto \(B\), and \(|B|\leq d\). List the distinct members
-of any \(G\)-orbit as \(z_1,\ldots,z_j\). Now \(1\leq j\leq d\), so
-\(f_j(z_1,\ldots,z_j)\) is defined. Each \(g\in G\) fixes this value,
-since it commutes with \(f_j\) and permutes the list. This contradicts
-the defining property of \((B,G)\), proving the proposition and hence
-Theorem~\ref{thm:cutoff}.
+This proves Theorem~\ref{thm:loc}.
 \end{proof}
 
-\section{Sharpness and the finite test}\label{sec:sharp}
+\paragraph{A consequence for cyclic terms.} Suppose \(A\) is idempotent on \(d\geq2\) points with a
+commutative binary term and a cyclic term of each prime arity \(p\leq d\)
+(invariance under one \(p\)-cycle suffices). Then no nonsingleton
+\(X\in\mathcal C\) satisfies \eqref{eq:term} for the full congruence.
+Indeed, otherwise Lemma~\ref{lem:term} gives a nonidentity generator
+\(\tau\) on \(X\). Every self-map \(\ell\) of \(D\) satisfies
+\(\ell^{d+d!}=\ell^d\) by its eventual cycles. For the unary term with
+parameters defining \(\tau\), this is an identity on \(A\) with the
+parameters treated as variables. It descends to \(X\), where cancellation
+gives \(\tau^{d!}=1\). A power of prime order \(p\leq d\) has no fixed
+point by regularity, yet applying the cyclic term to a cyclically ordered
+orbit gives one.
 
-\begin{proposition}[Prime domains]\label{prop:sharp}
+\section{Tests and first omissions}\label{sec:sharp}
+
+\paragraph{Passing to idempotent operations.}
+We use the reduction of Brady and Mui \cite[Theorem~10]{BM} in a form
+that preserves all the tests at once. In a clone \(K\) on \(D\) take
+a unary map of least image size. Its \(d!\)-th power \(e\) fixes its
+image \(E\) pointwise, since all trajectories have reached cycles
+whose lengths divide \(d!\). Minimality preserves the image size.
+The operations
+\[
+                   f_E=(e\circ f)|_{E^j}\qquad(f\in K,\ \text{arity }j)
+\]
+form a clone on \(E\). Projections restrict to projections, and
+substitution uses \(e\circ f\) as a lift of each inner operation.
+All unary members are permutations, since a smaller image would lift
+by precomposing with \(e\) to a smaller unary image on \(D\).
+Normalize \(f_E\) by postcomposing with the inverse of its diagonal
+\(x\mapsto f_E(x,\ldots,x)\), available as a power of that diagonal.
+The idempotent members of the clone on \(E\) form a subclone.
+Let \(A\) have precisely these members as basic operations.
+
+Normalization preserves input symmetries. Conversely a term operation
+of \(A\) has the form \(f_E\) and lifts to
+\(e(f(e(x_1),\ldots,e(x_j)))\) in \(K\) with the same symmetries.
+In particular the sets of symmetric arities coincide. This includes
+\(|E|=1\), when the lift supplies constants of every arity.
+
+\paragraph{The obstruction on \(P(G)\).}
+Write \(K_G\) for the clone of all operations on \(P(G)\) commuting
+with the \(G\)-action. Its missing symmetric arities are precisely
+the positive members of \(S(G)\) \cite[Lemma~A.4]{MS}. Indeed, a
+\(G\)-invariant multiset has constant multiplicity on each orbit, so
+its size lies in \(S(G)\), and every positive size in \(S(G)\) occurs.
+A symmetric equivariant operation would have to send such a multiset
+to a fixed point, which does not exist.
+
+Conversely, in any other positive size each multiset has a proper
+stabilizer. Every proper subgroup fixes a point of \(P(G)\), since
+it lies in a conjugate of some \(M_i\). Choose one multiset from
+each orbit and assign it a point fixed by its stabilizer. Extending
+equivariantly is well defined and gives a symmetric operation. On a
+constant multiset choose the repeated element, giving idempotence.
+
+For any \(d\geq w(G)\) identify \(P(G)\) with a subset of \(D\).
+Take all idempotent operations on \(D\) preserving that subset and
+restricting there to members of \(K_G\). These form a clone with the
+same symmetric arities. Indeed, extend each idempotent witness outside
+the subset by taking the minimum in any fixed order on \(D\), and
+restrict back for the converse.
+
+\begin{proof}[Proof of Theorem~\ref{thm:tests}]
+If \eqref{eq:hit} fails, the extended clone for that \(G\) passes
+all tests in \(J\) but fails at \(\mu(G)\leq r\).
+
+Conversely let \(K\) on \(d\) points miss a symmetric operation of
+arity \(m\leq r\). We find a group as in the theorem for which
+every positive member of \(S(G)\) fails even the local test.
+
+If \(K\) misses arity two, then \(d,m\geq2\). Some \(u,v\in D\)
+satisfy \(t(u,v)\ne t(v,u)\) for every binary \(t\in K\)
+(compare \cite[Lemma~13]{KK}). Otherwise start with a projection
+and equalize the values for one pair at a time by replacing
+\(t(x,y)\) with \(s(t(x,y),t(y,x))\), choosing \(s\) to equalize
+the current two values. Earlier equalities persist. A tuple with
+equally many copies of \(u,v\) now witnesses local failure in
+every even arity, by identifying variables within each block.
+Thus \(G=C_2\) works.
+
+Otherwise take the idempotent algebra \(A\) just constructed. The
+action of \(\mathfrak S_m\) on \(F_{[m]}\) has no fixed point.
+Theorem~\ref{thm:loc} for the sections of \(\mathfrak S_m\) gives
+a simple section \(G\) and an algebra \(B\) with
+\[
+             \mu(G)\leq m,\qquad w(G)\leq |B|\leq |E|\leq d .
+\]
+For \(j\in S(G)\), \(j>0\), take a \(G\)-invariant multiset of
+size \(j\) on the copy of \(P(G)\) in \(B\). Write \(B\) as a
+quotient of a subalgebra of \(A\) and choose a representative in
+\(E\) for each element of \(B\). Lift the multiset using these
+representatives. If \(f\in K\) is constant on all orderings of
+the lifted multiset, restriction, postcomposition with \(e\) and
+normalization preserve these equalities. The resulting operation
+of \(A\) induces one on \(B\) constant on all orderings of the
+original multiset. It commutes with \(G\), so its value would be
+fixed by \(G\). This requires neither equivariant representatives
+nor closure of the copy of \(P(G)\) under the operations. Thus even
+local success in \(J\) implies \(J\cap S(G)=\varnothing\).
+
+If \(m\) was the first omission, \(\mu(G)\leq m\) and the omission
+of \(\mu(G)\) imply equality. The extended clones above realize every
+listed first omission.
+\end{proof}
+
+In particular \(4\) can never be first, since \(\mathfrak S_4\)
+is solvable and its simple sections have prime order \(2\) or \(3\)
+(compare \cite[Lemma~4]{CK}). Every \(n\geq5\) can be first on a
+sufficiently large domain. The simple group \(A_n\) has
+\(\mu(A_n)=n\) by its natural action and \(n!/2>(n-1)!\).
+For any prescribed first omission \(n\), the least possible domain
+size is \(\min_{\mu(G)=n}w(G)\), with empty minimum interpreted as
+infinity. This is a finite search up to isomorphism since these groups
+embed in \(\mathfrak S_n\). For example, \(P(A_6)\) shows that
+testing the primes \(2,3,5\) need not force the interval through \(6\).
+
+\begin{corollary}[One arity]\label{cor:one}
+For \(d\geq1\), the singleton \(\{m\}\) forces all arities on \(d\)
+points if and only if \(m\) is divisible by \(\prod_{p\leq d}p\), the
+product over primes.
+\end{corollary}
+
+\begin{proof}
+The prime-order groups give necessity. For sufficiency take a
+nonabelian simple \(G\) with \(w(G)\leq d\). The indices \(a_i\)
+have gcd one. For each prime dividing \(|G|\), a Sylow subgroup is
+proper and lies in a maximal subgroup of index prime to that prime.
+Put \(a=\min_i a_i\) and \(b'=\max_i a_i\).
+Modulo \(a\), nonnegative sums of the indices reach all residues,
+since in a finite group inverses are positive powers. A shortest sum
+in number of summands for each residue uses at most \(a-1\) summands,
+as its partial sums, including zero, are distinct modulo \(a\).
+Hence every integer at least \((a-1)b'\) belongs to \(S(G)\), by
+adding copies of \(a\).
+
+Here \(a\geq5\) since \(\mathfrak S_4\) is solvable, so \(d\geq10\).
+For \(d\geq7\) the prime product is at least \(d^2\). Check
+\(7\leq d\leq13\) directly. For \(d\geq14\) put \(k=\lfloor d/2\rfloor\).
+By induction and Bertrand's postulate the product is at least
+\(k^2(k+1)>(2k+1)^2\). Thus \(m\geq d^2>(a-1)b'\), which verifies
+\eqref{eq:hit} also for these groups.
+\end{proof}
+
+\paragraph{Other identities.}
+The primitive actions also test linear identities
+(compare \cite[Theorem~4.22]{MS}). The same domain bound applies to simultaneous identities in which
+each side is a variable or a single positive-arity symbol applied to
+variables, with repetitions allowed. Call such a system \(\Sigma\)
+a system of linear identities. Satisfaction in a clone means there
+is one choice of members for its symbols satisfying the entire system.
+
+\begin{corollary}[Linear identities]\label{cor:linear}
+Let \(\mathcal G\) be closed under sections and contain \(C_2\).
+On \(d\)-element sets, \(\Sigma\) forces a regular \(H\)-operation
+for every \(H\in\mathcal G\) if and only if no \(K_G\) satisfies
+\(\Sigma\) for a nontrivial simple \(G\in\mathcal G\) with \(w(G)\leq d\).
+\end{corollary}
+
+\begin{proof}
+Suppose a clone satisfies \(\Sigma\) and fails the conclusion.
+If it lacks a commutative binary operation, take as \(B\) its binary
+tables, with all clone operations acting pointwise. The swap of inputs
+gives an action of \(C_2\) without a fixed point and any orbit is a
+copy of \(P(C_2)\). Here \(d\geq2\).
+
+Otherwise pass to \(A\) as above. This preserves \(\Sigma\), since
+the two sides of each identity have identical diagonals after
+restriction and postcomposition with \(e\). For a variable side this
+diagonal is the identity. Thus normalization on each symbol preserves
+all equalities simultaneously. The failed regular operation would
+lift if present, so Proposition~\ref{prop:criterion} and
+Theorem~\ref{thm:loc} give \(B,G\) as before.
+
+In both cases \(B\) satisfies \(\Sigma\) by operations commuting with
+\(G\), and contains \(P(G)\) as a \(G\)-set. There is an equivariant
+retraction \(\rho\) onto this copy. On each remaining orbit choose
+an image of a representative fixed by its proper stabilizer, then
+extend equivariantly. Restricting the inputs to the copy and applying
+\(\rho\) to the output preserves \(\Sigma\), since no operations
+are nested and \(\rho\) fixes the copy. This gives witnesses in \(K_G\).
+
+Conversely \(K_G\) has no regular \(G\)-operation, by evaluation on
+\((gz)_{g\in G}\). To enlarge the domain while retaining \(\Sigma\),
+take \(d\) points of a finite power of \(P(G)\) containing the
+diagonal copy, and retract the power onto these points by any map
+fixing them. Use the clone of all operations on the chosen points
+preserving the diagonal copy and restricting there to \(K_G\).
+Apply the witnesses coordinatewise and then retract. These operations
+belong to the clone and satisfy \(\Sigma\) by linearity. A regular
+\(G\)-operation would restrict to one in \(K_G\), which is impossible.
+\end{proof}
+
+\section{Prime examples and decidability}\label{sec:finite}
+
+Brady and Mui \cite[Proposition~5]{BM} proved the prime lower bound
+using modular averages. For odd primes \(p\), Chen and Larose
+\cite[Proposition~5.4]{CL} showed that the directed \(p\)-cycle admits
+idempotent polymorphisms depending only on the set of entries in every
+arity below \(p\), but no cyclic polymorphism of arity \(p\).
+The equivariant clone for \(C_p\) gives the full divisibility
+criterion above. Here is its affine counterpart.
+
+\begin{proposition}[Affine realization of the prime lower bound]\label{prop:sharp}
 For every prime \(p\) there is an idempotent clone on \(p\) points
 having a symmetric operation of arity \(m\) exactly when \(p\nmid m\).
 In particular the cutoff \(d\) cannot be lowered to \(d-1\) for
@@ -641,11 +948,10 @@ On \(\mathbb F_p=\mathbb Z/p\mathbb Z\) take all operations
                  \sum_{i=1}^m a_i x_i,\qquad
                  \sum_{i=1}^m a_i=1,\qquad m\geq 1.
 \]
-The coefficient sum ensures idempotence, is preserved by substitution,
-and allows every projection. Evaluation on the unit vectors recovers
-the coefficients. Hence symmetry is equivalent to their all being
-equal, say to \(a\). The equation \(ma=1\) has a solution precisely
-when \(p\nmid m\).
+The sum condition gives idempotence, allows all projections and is
+preserved by substitution. Evaluation on the unit vectors recovers
+the coefficients. Thus symmetry is equivalent to \(a_1=\cdots=a_m=a\),
+and \(ma=1\) is solvable precisely when \(p\nmid m\).
 \end{proof}
 
 For \(p=3\) the single binary operation \(b(x,y)=-x-y\) already
@@ -664,10 +970,12 @@ arities is decidable.
 \end{corollary}
 
 \begin{proof}
-For each \(1\leq j\leq d\), enumerate the assignments of a value in
+A singleton needs no test. For \(d\geq2\) and each \(2\leq j\leq p_d\),
+enumerate the assignments of a value in
 \(D\) to each multiset of size \(j\) over \(D\). These are exactly
 the symmetric tables of arity \(j\). Test whether at least one table
-belongs to the clone for each \(j\). Theorem~\ref{thm:cutoff} proves
+belongs to the clone for each \(j\). The unary projection supplies
+arity one. Theorem~\ref{thm:cutoff} proves
 sufficiency, and necessity is immediate.
 \end{proof}
 
@@ -675,12 +983,467 @@ Corollary~\ref{cor:test} applies to the polymorphism clone of any
 template given by a finite list of relations on \(D\). This clone
 consists of all operations preserving those relations. Projections
 preserve each relation and preservation is closed under substitution.
-Membership of a \(j\)-ary table is checked by
-applying it coordinatewise to every list of \(j\) tuples in each
-relation and testing that the output belongs to that relation. For a
-directed tree the relation is its arc set. The same test works for
-an arbitrary finite digraph.
+To test a \(j\)-ary table, apply it coordinatewise to each ordered
+list of \(j\) tuples from each relation, allowing repetitions, and
+check that the output belongs to that relation. For a directed tree
+or any finite digraph, use its arc set.
 
+\section{Automorphisms on subquotients of a square}\label{sec:square}
+
+Carvalho and Krokhin \cite[Section~6]{CK} ask how small a power
+suffices in their two-automorphism obstruction. We distinguish the
+algebra in its original signature from the idempotent algebra used
+to test arities.
+
+\begin{theorem}[Square bound]\label{thm:square}
+A finite algebra \(A\) lacks a symmetric term in some positive arity
+if and only if a member of \(\mathbf{HS}(A^2)\) has two automorphisms
+with no common fixed point, one of order two. The exponent two is
+best possible even without the order condition.
+
+If \(A\) is idempotent or has a commutative binary term, then without
+the order condition one may use \(\mathbf{HS}(A)\).
+\end{theorem}
+
+Theorem~\ref{thm:square} retains the involution in
+\cite[Theorem~2]{CK}. We use two group-theoretic inputs.
+Two-generation turns a simple group action into a pair of
+automorphisms, here and in Corollary~\ref{cor:time}. The odd order theorem enters the next lemma, which
+lets us keep just one evaluation of a unary term.
+
+\begin{lemma}[A stabilizer on the retract]\label{lem:normalizer}
+Let a clone on a finite set \(E\) have a nontrivial permutation
+group \(W\) as its unary part and contain a commutative idempotent
+binary operation \(b\). For some \(a\in E\) the stabilizer \(W_a\)
+is properly contained in its normalizer in \(W\).
+\end{lemma}
+
+\begin{proof}
+The group \(W\) has odd order. Indeed, for an involution \(s\) the
+unary operation \(x\mapsto b(x,sx)\) would identify a pair interchanged
+by \(s\). By the odd order theorem \cite{FT}, \(W\) is solvable.
+It has a nontrivial normal elementary abelian \(p\)-subgroup \(N\),
+by taking the elements killed by a suitable prime \(p\) in the last
+nontrivial term of the derived series.
+
+Choose \(a\) moved by \(N\) and identify \(V=Na\) with the vector
+space \(N/N_a\) over \(\mathbb F_p\), with origin \(a\). The elements
+of \(N\) act by translations. Any element of \(W\) sending one point
+of \(V\) into \(V\) preserves \(V\) and acts affinely there, since
+it normalizes \(N\) and hence conjugates translations to translations.
+In particular \(W_a\) induces a linear group on \(V\).
+
+We claim that this linear group is a \(p\)-group. Suppose it has an
+element \(k\) of prime order \(q\ne p\). Put \(L=(k-1)V\ne0\).
+The map \(k-1\) is invertible on \(L\), since \(1+k+\cdots+k^{q-1}\)
+kills \(L\) and acts as \(q\) on the fixed space of \(k\).
+We will show that \(b\) is the midpoint operation on \(L\).
+
+For \(u,v\in L\) consider
+\[
+                       F(u,v)=b(u+v,u+kv).
+\]
+Write \(t_z\in N\) for a translation by \(z\) on \(V\) and choose
+a lift \(\tilde k\in W_a\) of \(k\). For fixed \(u\) we are
+restricting the unary operation \(x\mapsto b(t_u x,t_u\tilde k x)\)
+in \(W\). At \(v=0\) it takes the value \(u\), so it is affine into
+\(V\). For fixed \(v\) we are likewise restricting the member
+\(x\mapsto b(t_v x,t_{kv}x)\) of \(W\). Its values are already known to
+lie in \(V\), so it too is affine. Thus
+\[
+               F(u,v)=u+Av+C(u,v)
+\]
+for a linear map \(A\) and a bilinear map \(C\), by subtracting
+the restrictions to the two axes. Interchanging the arguments of
+\(b\) gives \(F(u,v)=F(u+(1+k)v,-v)\). Comparing the linear parts
+in \(u\) gives \(C(u,v)=-C(u,v)\), so \(C=0\) since \(p\) is odd.
+Then \(2Av=(1+k)v\). Every pair in \(L^2\) has the form
+\((u+v,u+kv)\) by invertibility of \(k-1\) on \(L\). This proves
+the midpoint assertion.
+
+On \(L\) we can now average any \(2^s\) powers of \(k\) by a balanced
+binary term with operation \(b\). Take \(2^s\ge q(p-1)\) and choose
+\(0\le c<p\) with \(qc\equiv 2^s\pmod p\). Use \(c\) copies of each
+of \(1,k,\ldots,k^{q-1}\) and fill the remaining places with the
+identity. The sum of these maps vanishes on \(L\). Lifting the powers
+to \(W_a\) gives a unary operation constant on \(L\), contradicting
+injectivity. This proves the claim.
+
+The induced \(p\)-group fixes a nonzero vector, since \(p\) does not
+divide \(|V|-1\). Write this vector as \(wa\), \(w\in N\). Then
+\(W_a\subseteq W_{wa}=wW_aw^{-1}\), so equality holds, and
+\(w\notin W_a\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:square}]
+The reverse direction follows by applying a symmetric term to the
+whole finite universe of the subquotient. In the forward direction
+we first seek a pair on a subquotient of one copy with no restriction
+on orders. We allow the identity as a second automorphism.
+
+\smallskip
+\noindent\emph{The idempotent case.}
+If there is a commutative binary term, apply
+Theorem~\ref{thm:loc} to all finite groups, using
+Proposition~\ref{prop:criterion}. The resulting simple group is
+generated by at most two elements, by the prime-order case and the
+two-generation theorem (see, for instance, the stronger result in
+\cite[Theorem~1.3]{KLS}).
+
+Suppose there is no commutative binary term. By the equalization
+argument in the proof of Theorem~\ref{thm:tests}, some \(u,v\)
+satisfy \(t(u,v)\ne t(v,u)\) for every binary term \(t\).
+As in \cite[Section~4.1]{B}, the pairs
+\((t(u,v),t(v,u))\) therefore form a nonempty compatible symmetric
+loopless relation.
+
+Among subalgebras of \(A\) carrying such a relation \(R\) choose
+one \(X\) of least size. Its vertices all have neighbors, since
+the projection of \(R\) is a subalgebra. There is no odd closed
+walk. Otherwise let \(l\geq3\) be its shortest possible length.
+The relation of walks of length \emph{exactly} \(l-2\) is compatible,
+symmetric and loopless. It contains a triangle, by splitting the walk
+into lengths \(1,1,l-2\) and padding the single edges by backtracking.
+The neighbors of one vertex of this triangle form a proper subalgebra
+by idempotence and contain an edge, contradicting minimality.
+Even-walk connectivity is now a congruence, since even walks can
+be padded to equal length. Each class has exactly one neighboring
+class, distinct from itself. Neighbors of vertices joined by an
+even walk are themselves joined by an even walk, and a class cannot
+contain an edge. On the quotient the image of \(R\)
+is the graph of an involution. Compatibility makes it an automorphism
+and it has no fixed point.
+
+\smallskip
+\noindent\emph{A way to keep only selected coordinates.}
+Suppose a group acts on \(P\leq A^I\) and \(\rho\) is an equivariant
+map from \(P\) to a set without a common fixed point. If \(\rho\)
+depends only on the coordinates in \(J\subseteq I\), the group acts
+without a fixed point on a member of \(\mathbf{HS}(A^J)\).
+Indeed, take the largest congruence contained in the equivalence
+kernel of \(\rho\). It exists since a join is obtained by chains.
+It is invariant by maximality and contains the kernel of projection
+onto \(J\). Thus the quotient is a homomorphic image of the projected
+subalgebra. A fixed class would have a fixed \(\rho\)-value.
+This argument requires neither a group action on the coordinates in
+\(J\) nor a homomorphism \(\rho\).
+
+\smallskip
+\noindent\emph{Returning to the original signature.}
+Apply the reduction of Section~\ref{sec:sharp} to the term clone of
+\(A\), writing \(e,D,E\) as there. Let \(W\) be the group of unary
+members of the clone on \(E\), before normalization.
+
+If \(W=1\), every restricted operation \(f_E\) is already idempotent.
+The idempotent case supplies a subalgebra \(S\) of this algebra on
+\(E\), a quotient \(\pi\colon S\to B\), and a group \(G\) generated
+by at most two automorphisms of \(B\) without a common fixed point.
+Choose representatives \(s_z\in S\) of \(z\in B\).
+On the algebra \(F_B\) of \(B\)-indexed term tables of the original
+\(A\), let \(G\) permute the variables as in Section~\ref{sec:tables}.
+Put
+\[
+             \rho(t)=\pi\bigl(e(t((s_z)_{z\in B}))\bigr).
+\]
+This is the value on \((z)_{z\in B}\) of the operation induced on \(B\)
+by \(t_E\). Thus \(\rho(gt)=g\rho(t)\), since the column indexed by
+\(z\) goes to the column indexed by \(gz\). The observation uses
+just one row of the table, giving a witness in \(\mathbf{HS}(A)\).
+
+Suppose \(W\ne1\) and \(A\) has a commutative binary term.
+Its normalized restriction to \(E\) is commutative and idempotent.
+Choose \(a\in E\) and \(w\in W\setminus W_a\) normalizing \(W_a\)
+by Lemma~\ref{lem:normalizer}. Let \(P\leq A^E\) consist of the
+restrictions to \(E\) of unary terms of \(A\). Precomposition by
+\(w\) permutes \(P\), since both \(w\) and its inverse on \(E\) lift
+to unary terms mapping \(E\) into itself. It commutes with all
+pointwise operations. For \(f\in P\) put
+\[
+                    \rho(f)=(ef)(a),\qquad ef=e\circ f\in W.
+\]
+Equality of two observations means that the corresponding permutations
+lie in the same left coset of \(W_a\). Right multiplication by \(w\)
+permutes these cosets and fixes none. Thus \(\rho\) is equivariant
+onto its image under the cyclic action. The one-coordinate argument
+gives a fixed-point-free automorphism in \(\mathbf{HS}(A)\).
+
+\smallskip
+\noindent\emph{Obtaining an involution.}
+Whenever \(B\in\mathbf{HS}(A)\) has a pair \(g,h\) without a common
+fixed point, use the swap and the map \((x,y)\mapsto(gx,hy)\) on
+\(B^2\in\mathbf{HS}(A^2)\). A common fixed point would be diagonal
+and its entry fixed by both \(g,h\). The swap has order two since
+\(|B|>1\).
+
+It remains to handle arbitrary \(A\) without a commutative binary
+term. The equalization argument above uses no idempotence. It gives
+a nonempty symmetric loopless subalgebra of \(A^2\), on which the
+swap is already a fixed-point-free involution.
+
+\smallskip
+\noindent\emph{Sharpness.}
+On three points take all permutations as unary basic operations.
+Every term is a permutation of a projection, so arity two is missing.
+There is no proper subalgebra, and two-transitivity excludes intermediate
+congruences. Every automorphism belongs to the trivial center of
+\(\mathfrak S_3\). Hence no member of \(\mathbf{HS}(A)\) works.
+On the off-diagonal subalgebra of \(A^2\) the coordinate swap has
+no fixed point.
+\end{proof}
+
+The involution can require a second copy even for idempotent
+algebras with a commutative binary term. On \(\mathbb Z/3\mathbb Z\)
+take the commutative operation \(b(x,x)=x,\ b(x,x+1)=x+1\).
+Translation by one rules out ternary symmetry. The automorphisms
+are the rotations of the directed triangle. Identifying \(x\) with
+\(x+1\) also identifies \(x\) with \(x+2\), by multiplying both by
+\(x+2\). Every two-element subalgebra is a two-element semilattice
+with trivial automorphism group. Thus there is no involution in any
+of these subquotients.
+
+\section{Recognition from operation tables}\label{sec:complexity}
+
+Here the input lists the elements of a finite algebra and the full
+tables of finitely many basic operations. We ask about its \emph{terms}.
+With relations as input and a question about \emph{polymorphisms},
+Chen and Larose \cite[Corollary~6.10]{CL} prove NP-hardness for
+symmetry in all arities. The two input models are different.
+
+\begin{theorem}[Recognition]\label{thm:recognition}
+Deciding whether a finite algebra has symmetric terms in all positive
+arities is coNP-complete under polynomial-time many-one reductions.
+The same holds for cyclic terms in all positive arities. Both problems
+remain coNP-complete for a single commutative idempotent binary
+operation. On this restricted class the following two problems
+with input \((A,m)\) are also coNP-complete.
+\begin{enumerate}
+\item Does \(A\) have a cyclic term of arity \(m\)?
+\item Does \(A\) have symmetric terms of every arity through \(m\)?
+\end{enumerate}
+Here \(m\) is a positive integer in binary. Hardness holds even
+when \(m\) is a prime supplied in unary.
+\end{theorem}
+
+\begin{proof}
+\emph{Certificates.}
+By Theorem~\ref{thm:square}, failure for symmetric terms has a
+certificate consisting of a subalgebra of \(A^2\), a congruence on it
+and two automorphisms of the quotient with no common fixed point.
+For cyclic terms one fixed-point-free automorphism suffices
+(compare \cite[Proposition~1]{CK} for the variety). Indeed, the
+reduction in Section~\ref{sec:sharp} preserves cyclic symmetry.
+In the idempotent case with binary symmetry apply
+Proposition~\ref{prop:criterion} and Theorem~\ref{thm:loc} to the
+family of cyclic groups. The group obtained is cyclic of prime order.
+In the proof of Theorem~\ref{thm:square} the case \(W=1\) transports
+this cyclic action, the case \(W\ne1\) with binary symmetry already
+gives a single automorphism, and failure of binary symmetry gives
+the swap. Conversely a cyclic term of the order of a fixed-point-free
+automorphism gives a contradiction by evaluation on an orbit in cyclic
+order, repeated if necessary.
+
+For the two problems with \(m\) as input we may more generally take
+any idempotent algebra with a commutative binary term. For the cyclic
+problem use the sections of \(C_m\). A regular \(C_m\)-term gives
+terms for all divisors by repeating a block. Thus failure is equivalent
+to a fixed-point-free automorphism of prime order dividing \(m\)
+on a member of \(\mathbf{HS}(A)\), by Proposition~\ref{prop:criterion}
+and Theorem~\ref{thm:loc}. For the certificate it suffices to verify
+that the order divides \(m\).
+
+For the initial interval use the sections of \(\mathfrak S_m\).
+Failure gives a member \(B\) of \(\mathbf{HS}(A)\) and automorphisms
+without a common fixed point preserving a nonempty subset of size
+at most \(m\), namely an orbit of size \(\mu(G)\) in \(P(G)\).
+Choose at most \(|B|\) automorphisms, one moving each point.
+Conversely, a symmetric term of the size of the invariant subset
+would give a common fixed point.
+
+All certificates have polynomial size. For a basic operation of
+arity \(j\) on \(d\) points, even testing compatibility on pairs
+of input lists in the square takes at most \(d^{4j}\) such pairs,
+the fourth power of the number of table entries. Closure and
+preservation by the proposed permutations require at most
+\(d^{2j}\) lists each. Equivalence, bijectivity, fixed points and
+invariance of a listed subset can be checked directly. To test that
+an order divides \(m\), test divisibility by each cycle length. The singleton case is immediate.
+
+\smallskip
+\noindent\emph{The reduction.}
+Start with the NP-complete clique problem \cite[Main Theorem, item~3]{K}.
+Given a simple graph on \(V\) and a target \(2\leq k\leq |V|\),
+find the least prime \(p>k\) by trial division.
+Bertrand's postulate gives \(p<2k\). Make \(k\)
+disjoint copies of the vertex set as color classes. Between distinct
+classes put an edge exactly when the original vertices are adjacent.
+Add \(p-k\) singleton classes joined to all vertices of other classes.
+The resulting graph has a clique meeting all \(p\) classes exactly
+when the original graph has a \(k\)-clique. Label the classes by
+\(\mathbb F_p\) and write \(c(x)\) for the color of vertex \(x\).
+
+We encode each nonzero color difference by a binary word of length
+\(n=\max(3,\lceil\log_2 p\rceil)\). Choose distinct words \(v_d\)
+so that \(v_{-d}\) is the bitwise complement of \(v_d\). There are
+enough complementary pairs. The idea is to read one bit at each
+level of a chain, so that a single binary operation records the
+whole difference. Number the bits from \(0\) to \(n-1\).
+
+Take a zero and elements \(x_i\) for each vertex \(x\) and each level
+\(0\leq i<n\). Define a commutative idempotent product as follows.
+The zero is absorbing, and the product over distinct nonadjacent
+vertices is zero. Over one vertex set \(x_i x_j=x_{\min(i,j)}\).
+Over an edge \(xy\) choose a winner and return the element over
+that vertex one level higher, with successors taken modulo \(n\).
+\begin{itemize}
+\item At unequal levels the lower level wins, except that \(n-1\)
+      beats \(0\).
+\item At equal level \(i\), vertex \(x\) wins if bit \(i\) of
+      \(v_{c(y)-c(x)}\) is one, and \(y\) wins otherwise.
+\end{itemize}
+Complementarity makes the product well defined. The table has
+polynomial size and can be written in polynomial time.
+
+\smallskip
+\noindent\emph{Two adjacent vertices.}
+Any pair over distinct adjacent vertices \(x,y\) generates both full
+chains. From unequal levels, advance the lower one to the higher
+one, or advance \(n-1\) to \(0\) in the exceptional pair. From equal
+levels, multiply to advance the winner, then multiply the result by
+the loser to advance the loser as well. Here \(n\geq3\) ensures
+that each level beats its successor.
+
+The algebra on these two chains is simple. To see this, write
+\(\sim\) for a congruence. A cross identification \(x_i\sim y_j\)
+with \(j>0\), multiplied by \(x_{j-1}\), gives
+\(x_{\min(i,j-1)}\sim x_j\), hence \(x_{j-1}\sim x_j\) by the
+chain minimum. Interchange the vertices if just \(i>0\).
+If \(i=j=0\), multiply by the winner at level zero to identify its
+first two levels. Thus any nontrivial congruence identifies adjacent
+levels on some chain, since classes within a chain are intervals.
+
+Suppose \(x_{i-1}\sim x_i\), \(1\le i<n\). Multiplying by \(y_i\)
+gives \(x_i\) equivalent to the winner at level \(i\) advanced by
+one. If \(i<n-1\), this gives \(x_i\sim x_{i+1}\) directly or by
+the cross identification just proved. At \(i=n-1\) we get
+\(x_{n-1}\sim x_0\) or \(x_{n-1}\sim y_0\). In the latter case
+\(y\) won, and the cross identification gives
+\(y_{n-2}\sim y_{n-1}\). Multiplying by \(x_{n-1}\) now gives
+\(y_{n-1}\sim y_0\). In either case one chain collapses. If it is
+the \(x\)-chain, multiplying \(x_{j-1}\sim x_{j+1}\) by \(y_j\)
+with subscripts modulo \(n\) gives \(x_j\sim y_{j+1}\) for every
+\(j\). Thus the two chains collapse together.
+
+\smallskip
+\noindent\emph{Detecting a clique.}
+Every quotient of a subalgebra containing zero has an absorbing
+element, necessarily unique and fixed by all automorphisms. Within
+one chain each quotient is a chain with minimum and has trivial
+automorphism group. Every remaining subalgebra consists of all
+levels over a clique of at least two vertices, by generation.
+It is simple by the two-chain calculation, since any identification
+collapses a chain and then all other chains with it.
+
+In such a clique algebra two elements are over the same vertex
+exactly when they generate at most two elements. Automorphisms
+therefore permute the chains, preserving levels by the minimum
+operation. The equal-level products recover every bit of every
+ordered color difference. Hence automorphisms act by translations
+on the set of colors present, with at most one vertex per color.
+A proper nonempty subset of \(\mathbb F_p\) admits no nonzero
+translation. On all \(p\) colors translation by one does give a
+fixed-point-free automorphism of order \(p\).
+
+A full clique therefore rules out a cyclic term of arity \(p\),
+hence also a symmetric one. Without such a clique every member of
+\(\mathbf{HS}(A)\) has a common fixed point for its automorphisms,
+so Theorem~\ref{thm:square} gives symmetric terms in all arities.
+Taking \(m=p\) for the two problems with an arity parameter proves
+all four lower bounds.
+\end{proof}
+
+\paragraph{Dependence on the arity.}
+For every fixed \(m\), testing the initial interval through \(m\)
+takes polynomial time on arbitrary operation tables. Indeed, by
+Theorem~\ref{thm:tests} one may test each tuple separately. For
+\(j\leq m\) form the matrix with the \(j!\) permutations of a
+given tuple as rows. Its columns generate a subalgebra of
+\(A^{j!}\) which must contain a constant vector, exactly the local
+test. Closure takes polynomial time for fixed \(j\), since for a
+basic operation of arity \(l\) one pass uses at most
+\((d^l)^{j!}\) lists, with at most \(d^{j!}\) successful passes.
+There are at most \(d^j\) tuples. Here the conclusion concerns the
+entire initial interval. For a single symmetric arity \(m>2\) even
+bounded local tests can fail \cite[Theorem~17 and Question~20]{KK}.
+
+\begin{corollary}[Testing an initial interval]\label{cor:time}
+On idempotent algebras given by full operation tables, symmetry
+through \(m\) can be decided in time
+\[
+               d^{O(\min(m,d))}\operatorname{poly}(N),
+\]
+where \(N\) is the total input length, including \(m\) in binary.
+\end{corollary}
+
+\begin{proof}
+We may assume \(d,m\ge2\). First test binary symmetry by the
+two-row test above, rejecting if it fails. If the initial interval
+fails, the argument for Theorem~\ref{thm:recognition} supplies a
+subquotient \(B\), a group acting on it without a fixed point and
+an orbit of size \(t\le\min(m,d)\). By simplicity of the group
+and \cite[Theorem~1.3]{KLS}, two generators suffice, allowing the
+identity. It suffices to enumerate their permutations of the orbit
+and representatives of the orbit points.
+
+Enumerate all lists \(a_1,\ldots,a_t\) in \(A\) and pairs of
+permutations of \([t]\), for each such \(t\ge1\). Let \(S\) be the
+subalgebra generated by the list. For each of the two permutations
+\(\sigma\) generate the subalgebra \(R_\sigma\le S^2\) from
+\((a_i,a_{\sigma(i)})\), \(i\in[t]\). Both projections are onto.
+Compute the least congruence \(\theta\) on \(S\) satisfying, for
+both relations,
+\[
+ (x,y),(x',y')\in R_\sigma\quad\Longrightarrow\quad
+           (x\mathrel{\theta}x'\ \Longleftrightarrow\
+            y\mathrel{\theta}y').
+\]
+Start with equality and close under equivalence, compatibility and
+the two implications until no pair is added. Thus each relation
+induces the graph of a bijection on \(S/\theta\), an automorphism
+by compatibility. Reject if these two automorphisms have no common
+fixed point. The images of the list form a nonempty invariant set
+of size at most \(t\), so rejection is sound.
+
+For completeness choose actual lifts of the orbit in a subalgebra
+mapping onto \(B\). On the generated subalgebra the kernel of this
+map satisfies the displayed rule, since each \(R_\sigma\) maps into
+the graph of the corresponding automorphism of \(B\). Hence it
+contains \(\theta\). A common fixed class modulo \(\theta\) would
+map to a common fixed point in \(B\), a contradiction. Thus some
+choice rejects whenever the interval fails.
+
+Each choice costs polynomial time in \(N\). The closures use at
+most \(d^2\) successful passes each, with input-list enumeration
+bounded as in Theorem~\ref{thm:recognition}. There are at most
+\(d^t(t!)^2\le d^{3t}\) choices for each \(t\), as claimed.
+\end{proof}
+
+\paragraph{A conditional lower bound.} For each fixed prime \(p\), deciding cyclic symmetry of arity \(p\)
+takes polynomial time \cite[Corollary~14]{KK}, with a uniform bound
+\(d^{O(p)}\) for a single binary table on \(d\geq2\) points. The linear dependence in
+the exponent is necessary under the Exponential Time Hypothesis.
+Indeed, \(d=1+n(k|V|+p-k)\) is polynomial in \(|V|\) since
+\(k\le |V|\). The prime \(p=p(k)\) lies between \(k\) and \(2k\),
+so \(h(p)=o(p)\) implies \(h(p(k))=o(k)\).
+An algorithm taking \(f(p)d^{o(p)}\) time
+for some computable \(f\) would decide clique in time
+\(g(k)|V|^{o(k)}\) for some computable \(g\), contrary to the
+clique lower bound \cite[Theorem~5.1]{LMS}. The same lower bound
+holds for testing the initial interval through \(p\), matching
+Corollary~\ref{cor:time} in the order of the exponent. It holds
+even for testing just symmetric arity \(p\), since a full clique rules
+out this arity while its absence gives all arities.
+
+\appendix
 \section{Examples illustrating the proof}\label{sec:examples}
 
 \paragraph{Local updates can stall.}
@@ -707,7 +1470,7 @@ Two different kernels meet in equality, yet their join is full, since
 lines of different directions meet in exactly one point. Thus each
 kernel lies below the join of the other two. A symmetric ternary term
 would restrict to one on the line \(\mathbb F_3\times\{0\}\), which
-the preceding three-point example rules out.
+the calculation for \(b(x,y)=-x-y\) in Section~\ref{sec:finite} rules out.
 
 \paragraph{Simplicity alone allows a proper tolerance.}
 On \(0<1<2\) put \(b(x,x)=x\) and \(b(x,y)=1\) for \(x\ne y\).
@@ -744,19 +1507,29 @@ that Lemma~\ref{lem:all} excludes in Section~\ref{sec:lifts}.
 
 \paragraph{Supplementary material.}
 The \href{https://github.com/zxcipo753/brady-mui-finite-clone-symmetric-operations-cutoff}{repository}
-for version~1.0.0 includes a script checking finite examples.
+includes a script checking finite examples.
 The proof is independent of these computations.
 
-\paragraph{Author contributions and AI assistance.}
+\paragraph{Author contributions and use of AI.}
 Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \raggedright
+
+\bibitem{BKM}
+L.~Barto, M.~Kozik, M.~Mar\'oti, R.~McKenzie and T.~Niven,
+\href{https://doi.org/10.1007/s00012-009-0025-z}{\emph{Congruence modularity implies cyclic terms for finite algebras}},
+Algebra Universalis \textbf{61} (2009), 365--380.
 
 \bibitem{BBSW}
 M.~Bodirsky, J.~Bul\'{\i}n, F.~Starke and M.~Wernthaler,
 \href{https://doi.org/10.1007/s10601-023-09341-8}{\emph{The smallest hard trees}},
 Constraints \textbf{28} (2023), no.~2, 105--137.
+
+\bibitem{B}
+Z.~Brady,
+\href{https://raw.githubusercontent.com/notzeb/all/a5d55bb05e3a2bc1ff42435cb65ebd98e5c9c365/csp-notes.pdf}{\emph{Notes on CSPs and Polymorphisms}},
+online notes, September~18, 2025, Section~3.19, pp.~362--365.
 
 \bibitem{BM}
 Z.~Brady and H.~Mui,
@@ -767,6 +1540,52 @@ MIT PRIMES Research Papers, no.~260, January~15, 2021.
 C.~Carvalho and A.~Krokhin,
 \href{https://doi.org/10.1142/S0218196716500429}{\emph{On algebras with many symmetric operations}},
 Internat. J. Algebra Comput. \textbf{26} (2016), no.~5, 1019--1031.
+
+\bibitem{CL}
+H.~Chen and B.~Larose,
+\href{https://doi.org/10.1145/3134757}{\emph{Asking the metaquestions in constraint tractability}},
+ACM Trans. Comput. Theory \textbf{9} (2017), no.~3.
+Numbering from \href{https://arxiv.org/pdf/1604.00932v2}{arXiv:1604.00932v2}.
+
+\bibitem{FT}
+W.~Feit and J.~G.~Thompson,
+\href{https://msp.org/pjm/1963/13-3/pjm-v13-n3-p01-s.pdf}{\emph{Solvability of groups of odd order}},
+Pacific J. Math. \textbf{13} (1963), 775--1029.
+
+\bibitem{KLS}
+W.~M.~Kantor, A.~Lubotzky and A.~Shalev,
+\href{https://doi.org/10.1016/j.jalgebra.2011.09.022}{\emph{Invariable generation and the Chebotarev invariant of a finite group}},
+J. Algebra \textbf{348} (2011), 302--314.
+Numbering from \href{https://arxiv.org/pdf/1010.5722v2}{arXiv:1010.5722v2}.
+
+\bibitem{K}
+R.~M.~Karp,
+\href{https://doi.org/10.1007/978-1-4684-2001-2_9}{\emph{Reducibility among combinatorial problems}},
+in \emph{Complexity of Computer Computations}, Plenum Press,
+New York, 1972, 85--103.
+
+\bibitem{KK}
+A.~Kazda and M.~Kompatscher,
+\href{https://doi.org/10.1142/S0218196722500527}{\emph{Local--global property for \(G\)-invariant terms}},
+Internat. J. Algebra Comput. \textbf{32} (2022), no.~6, 1209--1231.
+Numbering from \href{https://arxiv.org/pdf/2109.02065v2}{arXiv:2109.02065v2}.
+
+\bibitem{LMS}
+D.~Lokshtanov, D.~Marx and S.~Saurabh,
+\href{https://eatcs.org/beatcs/index.php/beatcs/article/view/92}{\emph{Lower bounds based on the Exponential Time Hypothesis}},
+Bull. Eur. Assoc. Theor. Comput. Sci. \textbf{105} (2011).
+Numbering from the \href{https://sites.cs.ucsb.edu/~daniello/papers/surveyETH.pdf}{authors' version}.
+
+\bibitem{M}
+S.~Meyer,
+\emph{Primitive positive constructions among finite permutation groups},
+\href{https://arxiv.org/pdf/2606.03930v2}{arXiv:2606.03930v2} (2026).
+
+\bibitem{MS}
+S.~Meyer and F.~Starke,
+\href{https://doi.org/10.1142/S0218196726500475}{\emph{Finite simple groups in the primitive positive constructability poset}},
+Internat. J. Algebra Comput., online publication (2026).
+Numbering from \href{https://arxiv.org/pdf/2409.06487v3}{arXiv:2409.06487v3}.
 
 \end{thebibliography}
 \end{document}

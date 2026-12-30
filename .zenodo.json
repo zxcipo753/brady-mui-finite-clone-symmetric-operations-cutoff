@@ -2,7 +2,7 @@
   "title": "The domain-size cutoff for symmetric operations in finite clones",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publication_date": "2026-12-30",
   "creators": [
     {
@@ -14,12 +14,15 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "Let D be a finite set of size d ≥ 1. We prove the conjecture of Brady and Mui that a clone on D with a totally symmetric operation of each arity from 1 to d has one of every positive arity. We reduce to an idempotent algebra A and show that every finite group acting by automorphisms on a homomorphic image of a subalgebra of a finite power of A has a common fixed point. In a minimal counterexample the quotient map would factor through a single coordinate, bounding the size of the image by d. Applying the fixed-point theorem to the algebra of term tables gives a single symmetric term for each arity. Affine clones show that the bound is sharp for every prime d.",
+  "description": "For clones on d ≥ 2 points the optimal initial interval forcing symmetric operations in every positive arity ends at the largest prime at most d. Symmetry is invariance under input permutations, with multiplicities retained. We characterize all sets of test arities forcing any prescribed initial interval by the indices of maximal subgroups of finite simple groups. The same criterion applies when the operation in each test may depend on the input multiset. A finite algebra lacks a symmetric term in some positive arity exactly when a quotient of a subalgebra of its square has two automorphisms without a common fixed point, one an involution. The exponent two is optimal. Recognizing symmetry in all arities from full operation tables is coNP-complete even for a single commutative idempotent binary operation.",
   "keywords": [
     "finite clones",
     "symmetric operations",
+    "finite simple groups",
     "fixed points",
-    "tolerances"
+    "tolerances",
+    "cyclic terms",
+    "computational complexity"
   ],
   "access_right": "open",
   "license": "cc-by-4.0",
